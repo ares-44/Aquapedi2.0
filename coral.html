@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ℭ𝔬𝔯𝔞𝔩 𝔈𝔫𝔠𝔶𝔠𝔩𝔬𝔭𝔢𝔡𝔦𝔞</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0f1a; /* Dark theme */
+      margin: 0;
+      padding: 0;
+      color: #f5f5f5;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #ff7043;
+    }
+    .search-container {
+      text-align: center;
+      margin: 20px;
+    }
+    .search-container input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 25px;
+      border: 2px solid #ff7043;
+      outline: none;
+      font-size: 1em;
+      background: #1c2331;
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px; /* gap between cards */
+      padding: 20px;
+    }
+    .card {
+      perspective: 1000px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      height: 220px; /* smaller height */
+    }
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .card-front {
+      background: #1c2331;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .card-front img {
+      width: 100%;
+      height: 65%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .card-front h3 {
+      margin: 8px 0 0;
+      font-size: 1.1em;
+      color: #ff7043;
+    }
+    .card-back {
+      background: #2c3448;
+      color: #fff;
+      transform: rotateY(180deg);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9em;
+    }
+
+    .facts {
+      background: #1c2331;
+      padding: 30px;
+      margin-top: 20px;
+    }
+    .facts h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #ff7043;
+    }
+    .facts ul {
+      max-width: 700px;
+      margin: auto;
+      list-style: none;
+      padding: 0;
+    }
+    .facts ul li {
+      background: #2c3448;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .facts ul li.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Corals</h1>
+  </header>
+
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Search corals...">
+  </div>
+
+  <div class="grid" id="coralGrid">
+    <!-- Example card, repeat for all 25 corals -->
+    <div class="card" data-name="Brain Coral">
+      <div class="card-inner">
+        <div class="card-front">
+          <img src="https://as1.ftcdn.net/v2/jpg/14/25/84/42/1000_F_1425844284_T49Gd2CGXn1d9u8doHCBbW9qsaYI5Rcf.jpg" alt="Brain Coral">
+          <h3>Brain Coral</h3>
+        </div>
+        <div class="card-back">Named for their grooved surface, brain corals can live for centuries.</div>
+      </div>
+    </div>
+    <!-- Add all other coral cards similarly -->
+     
+    <div class="card" data-name="Staghorn Coral">
+      <div class="card-inner">
+        <div class="card-front">
+          <img src="https://as1.ftcdn.net/jpg/13/18/64/02/1000_F_1318640200_vxYo6UUJpjlyN9UCS6Y6S1e9GJuKqPjX.jpg" alt="Staghorn Coral">
+          <h3>Staghorn Coral</h3>
+        </div>
+        <div class="card-back">Staghorn corals grow quickly and resemble deer antlers.</div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Elkhorn Coral">
+      <div class="card-inner">
+        <div class="card-front">
+          <img src="https://angari.org/wp-content/uploads/2024/01/ANGARIDeepDive-Elkhorn-Coral_1.jpg" alt="Elkhorn Coral">
+          <h3>Elkhorn Coral</h3>
+        </div>
+        <div class="card-back">Broad, flattened branches make this coral vital to reef structures.</div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Fire Coral">
+      <div class="card-inner">
+        <div class="card-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Millepora_fire_coral.JPG" alt="Fire Coral">
+          <h3>Fire Coral</h3>
+        </div>
+        <div class="card-back">Actually hydrozoans, fire corals deliver painful stings.</div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Star Coral">
+      <div class="card-inner">
+        <div class="card-front">
+          <img src="https://media.istockphoto.com/id/1062869696/photo/star-for-at-night.jpg?s=2048x2048&w=is&k=20&c=LnwzUtHhH_tKqTWDSdSe8BHzHIcfFU8vIp9vDTDK6YU=" alt="Star Coral">
+          <h3>Star Coral</h3>
+        </div>
+        <div class="card-back">Star corals are major reef builders in the Caribbean.</div>
+      </div>
+    </div>
+
+    <div class="card" data-name="Cup Coral">
+      <div class="card-inner">
+        <div class="card-front">
+          <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/2/gracile-cup-coral-georgette-douwmascience-photo-library.jpg" alt="Cup Coral">
+          <h3>Cup Coral</h3>
+        </div>
+        <div class="card-back">Small, solitary corals shaped like tiny cups.</div>
+      </div>
+    </div>
+
+    
+
+   
+
+  <script>
+    // Fade-in line-wise for cards
+    const cards = document.querySelectorAll('.card');
+    const cols = 3; // number of columns
+    for(let row=0; row < Math.ceil(cards.length/cols); row++){
+      setTimeout(()=>{
+        for(let col=0; col<cols; col++){
+          const index = row*cols + col;
+          if(cards[index]) cards[index].classList.add('show');
+        }
+      }, row*200);
+    }
+
+    // Fade-in line-wise for facts
+    const factItems = document.querySelectorAll('.facts ul li');
+    factItems.forEach((item, index) => {
+      setTimeout(() => item.classList.add('show'), index*300);
+    });
+
+    // Search filter
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      cards.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        if(name.includes(query)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+
+    // Keyboard accessibility flip
+    document.querySelectorAll('.card').forEach(card => {
+      card.setAttribute('tabindex','0');
+      card.addEventListener('keypress', (ev) => {
+        if(ev.key==='Enter' || ev.key===' '){
+          const inner = card.querySelector('.card-inner');
+          if(inner.style.transform) inner.style.transform='';
+          else inner.style.transform='rotateY(180deg)';
+          ev.preventDefault();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

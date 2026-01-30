@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aqua AI Advisor — Fish Recommender</title>
+<style>
+  :root{
+    --bg1:#001725; /* deep */
+    --bg2:#002f3a; /* teal */
+    --glass:#ffffff14;
+    --accent:#5fe1ff;
+    --metal:#bcd6e6;
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    --glass-border: rgba(255,255,255,0.08);
+    --glass-highlight: rgba(255,255,255,0.06);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 20%, rgba(11,41,56,0.75), transparent 10%),
+                linear-gradient(180deg,var(--bg1), var(--bg2));
+    color: #eaf6ff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:32px;
+  }
+
+  /* container */
+  .stage{
+    width:100%;
+    max-width:980px;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+    align-items:center;
+  }
+
+  /* left panel - content / chat */
+  .panel {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:18px;
+    padding:24px;
+    box-shadow: var(--card-shadow);
+    border:1px solid var(--glass-border);
+    backdrop-filter: blur(8px) saturate(120%);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .panel:before{
+    content:"";
+    position:absolute;
+    right:-120px;
+    top:-120px;
+    width:300px;height:300px;
+    background: radial-gradient(circle at 30% 30%, rgba(95,225,255,0.06), transparent 20%);
+    transform: rotate(25deg);
+    filter: blur(40px);
+    pointer-events:none;
+  }
+
+  .title{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:14px;
+  }
+
+  .logo {
+    width:58px;height:58px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.02);
+    transform: translateZ(0);
+  }
+
+  .logo svg{filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));}
+
+  h1{font-size:20px;margin:0;line-height:1}
+  p.subtitle{margin:4px 0 18px 0;color:rgba(234,246,255,0.76);font-size:13px}
+
+  .qwrap{display:flex;flex-direction:column;gap:14px}
+  label.small{font-size:13px;color:rgba(234,246,255,0.85);margin-bottom:6px;display:block}
+
+  select, .btn {
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid var(--glass-border);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color:var(--metal);
+    font-size:15px;
+    outline:none;
+    transition: transform .15s ease, box-shadow .15s ease;
+    cursor:pointer;
+  }
+  select:focus, .btn:focus{ box-shadow:0 6px 24px rgba(95,225,255,0.06); transform: translateY(-2px);}
+
+  .small-row{display:flex;gap:12px}
+  .small-row > *{flex:1}
+
+  .hint{font-size:13px;color:rgba(234,246,255,0.6);margin-top:6px}
+
+  .controls{display:flex;gap:12px;margin-top:10px}
+  .btn.primary{
+    background:linear-gradient(180deg,var(--accent), #28c9e8);
+    color:#002026;
+    font-weight:700;
+    border: none;
+    box-shadow: 0 8px 24px rgba(40,201,232,0.18);
+  }
+  .btn.ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    color:var(--metal);
+    font-weight:600;
+  }
+
+  /* right panel - 3D ai box */
+  .ai-side{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .ai-box {
+    width:100%;
+    max-width:420px;
+    height:420px;
+    border-radius:20px;
+    position:relative;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid var(--glass-border);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    transform: perspective(900px) rotateX(6deg);
+    backdrop-filter: blur(10px) saturate(140%);
+    overflow:hidden;
+  }
+
+  /* metallic frame */
+  .ai-box .frame{
+    position:absolute;
+    inset:12px;
+    border-radius:16px;
+    pointer-events:none;
+    background: linear-gradient(135deg, rgba(255,255,255,0.01), rgba(255,255,255,0.03));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 6px 30px rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,0.04);
+    mask-image: linear-gradient(#000, #000);
+  }
+
+  /* metallic top bar */
+  .ai-top {
+    width:100%;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:8px 12px;
+    z-index:5;
+  }
+  .leds {display:flex; gap:6px}
+  .led {width:10px;height:10px;border-radius:50%; background:linear-gradient(180deg,#ff9e9e,#ff5a5a); box-shadow:0 4px 12px rgba(255,90,90,0.12)}
+  .led.green{background:linear-gradient(180deg,#b6ffcf,#59f2a6)}
+  .ai-title{flex:1;text-align:center;font-weight:700;color:var(--metal);font-size:14px;letter-spacing:0.6px}
+
+  .ai-holo{
+    margin-top:18px;
+    width:280px;
+    height:210px;
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    transform: translateZ(40px);
+  }
+
+  .holo-surface{
+    width:100%;
+    height:100%;
+    border-radius:12px;
+    background: linear-gradient(180deg, rgba(95,225,255,0.06), rgba(95,225,255,0.02));
+    border:1px solid rgba(95,225,255,0.14);
+    box-shadow: 0 10px 30px rgba(34,116,125,0.12), inset 0 1px 0 rgba(255,255,255,0.02);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px;
+    text-align:center;
+    color: #eaf6ff;
+    font-weight:600;
+    font-size:15px;
+    line-height:1.2;
+  }
+
+  .holo-wave{
+    position:absolute;
+    left:0;right:0;top:40%;
+    height:160px;
+    background: radial-gradient(circle at 50% 20%, rgba(95,225,255,0.12), transparent 12%);
+    filter: blur(18px);
+    pointer-events:none;
+    transform: translateZ(0);
+  }
+
+  /* result card */
+  .result {
+    margin-top:14px;
+    width:100%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(95,225,255,0.08);
+    padding:12px;
+    border-radius:12px;
+    text-align:left;
+    color:#dff8ff;
+    display:none;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .result h3{margin:0 0 8px 0;color:var(--accent);font-size:16px}
+  .alt-list{margin-top:8px;font-size:14px;color:rgba(234,246,255,0.9)}
+  .reason{font-size:13px;color:rgba(234,246,255,0.8);margin-top:8px}
+
+  /* reset button appears when result shown */
+  .reset-row{display:flex;gap:10px;margin-top:12px;justify-content:flex-end}
+  .btn.reset{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--metal);}
+
+  /* footer / small */
+  .meta{font-size:12px;color:rgba(234,246,255,0.55);margin-top:14px;text-align:center}
+
+  /* responsive */
+  @media (max-width:980px){
+    .stage{grid-template-columns: 1fr; padding:12px}
+    .ai-box{height:360px;margin-top:12px}
+  }
+</style>
+</head>
+<body>
+  <div class="stage" role="main">
+    <!-- left: questions -->
+    <div class="panel" aria-labelledby="panel-title">
+      <div class="title">
+        <div class="logo" aria-hidden="true">
+          <!-- stylized fish icon -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 12c3.5-6 9-6 13-4 4 2 5 6 5 6s-1 4-5 6c-4 2-9 2-13-4C1 14 1 12 3 12z" fill="url(#g1)"/>
+            <circle cx="8" cy="11" r="1.2" fill="#fff" />
+            <defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5fe1ff"/><stop offset="1" stop-color="#2bb2c6"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div style="flex:1">
+          <h1 id="panel-title">Aqua AI Advisor</h1>
+          <p class="subtitle">Tell me 3 things and I'll suggest the perfect Indian fish — fast.</p>
+        </div>
+      </div>
+
+      <div class="qwrap" id="questions">
+        <div>
+          <label class="small">1️⃣ Purpose</label>
+          <select id="purpose" aria-label="purpose selection">
+            <option value="eating">Eating</option>
+            <option value="aquarium">Aquarium</option>
+            <option value="farming">Fish Farming</option>
+          </select>
+          <div class="hint">Choose what the fish will be used for.</div>
+        </div>
+
+        <div class="small-row">
+          <div>
+            <label class="small">2️⃣ Budget</label>
+            <select id="budget" aria-label="budget selection">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div>
+            <label class="small">Preferred climate (optional)</label>
+            <select id="climate" aria-label="climate">
+              <option value="any">Any / Not sure</option>
+              <option value="hot">Hot</option>
+              <option value="moderate">Moderate</option>
+              <option value="cold">Cold</option>
+              <option value="indoor">Indoor tank</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="dynamic-third">
+          <label class="small">3️⃣ Extra (choose one)</label>
+          <select id="priority" aria-label="priority selection">
+            <!-- filled by JS -->
+          </select>
+          <div class="hint" id="third-hint">Options change depending on purpose.</div>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="getBtn" onclick="runRecommend()">Get Best Fish</button>
+          <button class="btn ghost" id="exampleBtn" onclick="fillExample()">Quick Example</button>
+        </div>
+
+        <div class="meta" style="margin-top:10px">Pro tip: change purpose to update the 3rd question choices.</div>
+      </div>
+    </div>
+
+    <!-- right: AI box -->
+    <div class="ai-side">
+      <div class="ai-box" role="region" aria-label="Aqua AI display">
+        <div class="frame"></div>
+        <div class="ai-top">
+          <div class="leds" aria-hidden="true">
+            <div class="led"></div><div class="led green"></div><div class="led"></div>
+          </div>
+          <div class="ai-title">Aqua • AI • Advisor</div>
+          <div style="width:34px"></div>
+        </div>
+
+        <div class="ai-holo">
+          <div class="holo-surface" id="holoText">
+            Tell me what you need — I’ll pick the best fish for you.
+          </div>
+          <div class="holo-wave" aria-hidden="true"></div>
+        </div>
+
+        <div class="result" id="resultCard" aria-live="polite">
+          <h3 id="bestTitle">Best Fish</h3>
+          <div id="bestFish" style="font-weight:800;font-size:18px;margin-top:6px"></div>
+          <div class="reason" id="bestReason"></div>
+          <div class="alt-list" id="altList"></div>
+          <div class="reset-row" style="display:none" id="resetRow">
+            <button class="btn reset" onclick="resetAll()">Reset</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ------------ Fish DB ------------
+   Each fish has:
+   - name
+   - purposes: array
+   - budget: low|medium|high (or array)
+   - priorities: array of tags (protein, beginner, beauty, taste, fast, low-maintain, climate-cold)
+   - climates: array (hot,moderate,cold,indoor,any)
+   - short reason example
+*/
+const FISH_DB = [
+  {name:"Tilapia", purposes:["eating","farming"], budget:"low", priorities:["protein","fast","low-maintain"], climates:["hot","moderate","any"], reason:"Fast-growing, hardy, high protein; low cost."},
+  {name:"Rohu", purposes:["eating","farming"], budget:"low", priorities:["taste","moderate","beginner"], climates:["hot","moderate"], reason:"Popular Indian carp; good taste and easy farming."},
+  {name:"Catla", purposes:["eating","farming"], budget:"low", priorities:["protein","fast"], climates:["hot","moderate"], reason:"Large bony fish, fast growth for ponds."},
+  {name:"Indian Basa (Pangas)", purposes:["eating"], budget:"medium", priorities:["taste","protein"], climates:["hot","moderate"], reason:"Firm meat, popular in local markets."},
+  {name:"Himalayan Trout", purposes:["eating"], budget:"high", priorities:["protein","taste","climate-cold"], climates:["cold"], reason:"High-quality taste, rich in protein, needs cold water."},
+  {name:"Betta (Siamese Fighting Fish)", purposes:["aquarium"], budget:"low", priorities:["beauty","beginner","low-maintain"], climates:["indoor","any"], reason:"Small, colorful, easy to keep singly in tanks."},
+  {name:"Guppy", purposes:["aquarium"], budget:"low", priorities:["beauty","beginner","low-maintain"], climates:["indoor","any"], reason:"Extremely hardy, colorful, great for beginners."},
+  {name:"Goldfish", purposes:["aquarium"], budget:"medium", priorities:["beginner","beauty"], climates:["cold","moderate","indoor"], reason:"Classic ornamental fish; prefers cooler water."},
+  {name:"Flowerhorn", purposes:["aquarium"], budget:"high", priorities:["beauty","hard"], climates:["hot","moderate","indoor"], reason:"Showy and expensive; needs experience."},
+  {name:"Murrel (Snakehead)", purposes:["eating","farming"], budget:"medium", priorities:["protein","taste"], climates:["hot","moderate"], reason:"Good meat, carnivorous, needs care."},
+  {name:"Koi Carp", purposes:["aquarium"], budget:"high", priorities:["beauty","hard"], climates:["moderate","cold","indoor"], reason:"Decorative pond fish; shows and prizes."},
+];
+
+/* Third-question choices by purpose */
+const THIRD_BY_PURPOSE = {
+  "eating": [
+    {v:"protein", t:"High Protein"},
+    {v:"taste", t:"Best Taste"},
+    {v:"low-maintain", t:"Low Maintenance"},
+    {v:"climate-cold", t:"Cold-climate suitable"}
+  ],
+  "aquarium": [
+    {v:"beginner", t:"Beginner Friendly"},
+    {v:"beauty", t:"Color / Beauty"},
+    {v:"low-maintain", t:"Low Maintenance"},
+    {v:"hard", t:"Show / High-end (requires experience)"}
+  ],
+  "farming": [
+    {v:"fast", t:"Fast Growth"},
+    {v:"low-maintain", t:"Low Feed Cost / Low Maintenance"},
+    {v:"protein", t:"High Yield (Protein focus)"},
+    {v:"beginner", t:"Easy for beginners"}
+  ]
+};
+
+/* UI elements */
+const purposeEl = document.getElementById('purpose');
+const budgetEl = document.getElementById('budget');
+const priorityEl = document.getElementById('priority');
+const climateEl = document.getElementById('climate');
+const holoText = document.getElementById('holoText');
+const resultCard = document.getElementById('resultCard');
+const bestFishEl = document.getElementById('bestFish');
+const bestReasonEl = document.getElementById('bestReason');
+const altListEl = document.getElementById('altList');
+const resetRow = document.getElementById('resetRow');
+const getBtn = document.getElementById('getBtn');
+
+/* initialize third question */
+function populateThird(){
+  const p = purposeEl.value;
+  const choices = THIRD_BY_PURPOSE[p] || [];
+  priorityEl.innerHTML = "";
+  choices.forEach(ch=>{
+    const opt = document.createElement('option');
+    opt.value = ch.v;
+    opt.textContent = ch.t;
+    priorityEl.appendChild(opt);
+  });
+  // update hint/holo
+  document.getElementById('third-hint').textContent = "Options tailored for " + p + ".";
+  holoText.innerHTML = `Purpose: <strong>${capitalize(p)}</strong><br>Choose budget & one extra — I'll recommend the best fish.`;
+}
+
+/* helper */
+function capitalize(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+/* run recommend logic */
+function runRecommend(){
+  const purpose = purposeEl.value;
+  const budget = budgetEl.value;
+  const priority = priorityEl.value;
+  const climate = climateEl.value;
+
+  holoText.innerHTML = `Analyzing... <span style="font-weight:700;color:var(--accent)">matching fish</span>`;
+  getBtn.disabled = true;
+  getBtn.textContent = "Thinking...";
+
+  // small delay to feel interactive
+  setTimeout(()=>{
+    const matches = scoreFish({purpose,budget,priority,climate});
+    if(matches.length===0){
+      holoText.innerHTML = "No exact match found. Try broader budget or 'Any' climate.";
+      showResult(null, "No strong matches — broaden filters.");
+    } else {
+      showResult(matches[0], matches);
+    }
+    getBtn.disabled = false;
+    getBtn.textContent = "Get Best Fish";
+  }, 650);
+}
+
+/* scoring function: higher score = better match */
+function scoreFish({purpose,budget,priority,climate}){
+  const scored = [];
+  for(const f of FISH_DB){
+    let score = 0;
+    // purpose match
+    if(f.purposes.includes(purpose)) score += 30;
+    else continue; // must match purpose
+
+    // budget match (if budget exact)
+    if(f.budget === budget) score += 20;
+    else {
+      // give partial score if budget close
+      const order = {low:0, medium:1, high:2};
+      if(Math.abs(order[f.budget]-order[budget])===1) score += 8;
+    }
+
+    // priority tag
+    if(f.priorities && f.priorities.includes(priority)) score += 25;
+
+    // climate filtering: if user selected 'any' ignore; else boost if fish supports that climate
+    if(climate && climate!=='any'){
+      if(f.climates.includes(climate)) score += 12;
+      else score -= 6;
+    }
+
+    // small tie-break: popular edible fish get +3
+    if(f.name.toLowerCase().includes("tilapia") || f.name.toLowerCase().includes("rohu")) score += 3;
+
+    scored.push({fish:f,score});
+  }
+
+  // sort by score desc
+  scored.sort((a,b)=>b.score-a.score);
+  // map to array of fish results (with reason)
+  return scored.map(s=>({name:s.fish.name, reason:s.fish.reason, score:s.score}));
+}
+
+/* show result UI */
+function showResult(top, all){
+  resultCard.style.display = "block";
+  resetRow.style.display = "flex";
+  if(!top){
+    bestFishEl.textContent = "—";
+    bestReasonEl.textContent = all;
+    altListEl.innerHTML = "";
+    holoText.innerHTML = "No match. Try changing budget or purpose.";
+    return;
+  }
+
+  bestFishEl.textContent = `${top.name}  —  (${Math.round(top.score)} pts)`;
+  bestReasonEl.textContent = top.reason;
+
+  // alternatives (next 2)
+  const alts = all.slice(1,3);
+  if(alts.length>0){
+    altListEl.innerHTML = "<strong>Alternatives:</strong> " + alts.map(a=>a.name + " (" + Math.round(a.score) + " pts)").join(" • ");
+  } else {
+    altListEl.innerHTML = "";
+  }
+
+  // holo summary
+  holoText.innerHTML = `<span style="font-weight:700;color:var(--accent)">${top.name}</span><br>${top.reason}`;
+}
+
+/* reset */
+function resetAll(){
+  purposeEl.value = "eating";
+  budgetEl.value = "low";
+  climateEl.value = "any";
+  populateThird();
+  resultCard.style.display = "none";
+  resetRow.style.display = "none";
+  holoText.innerHTML = "Tell me what you need — I’ll pick the best fish for you.";
+  bestFishEl.textContent = "";
+  bestReasonEl.textContent = "";
+  altListEl.textContent = "";
+}
+
+/* quick example */
+function fillExample(){
+  purposeEl.value = "farming";
+  budgetEl.value = "low";
+  climateEl.value = "hot";
+  populateThird();
+  // pick a farming friendly priority
+  priorityEl.value = "fast";
+}
+
+/* event listeners */
+purposeEl.addEventListener('change', populateThird);
+window.addEventListener('load', ()=>{
+  populateThird();
+  // small entrance animation (optional)
+  setTimeout(()=>document.querySelector('.panel').style.transform='translateY(0)',120);
+});
+</script>
+</body>
+</html>

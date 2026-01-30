@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𐌀𐌁𐌙𐌔𐌔 ⱿꝊ𐌍𐌄 — Ꝋ𐌂𐌄𐌀𐌍 𐌃𐌄𐌐𐌕𐋅𐌔</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg-light: #010411;
+    --bg-dark: #000107;
+    --radius: 16px;
+    --muted: #a0c4ff;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(to bottom, var(--bg-light), var(--bg-dark));
+    color: var(--muted);
+    overflow-x: hidden;
+  }
+
+  header {
+    text-align: center;
+    padding: 50px 20px 30px;
+  }
+
+  header h1 {
+    font-size: 3rem;
+    color: #6f2ff0;
+    margin-bottom: 15px;
+  }
+
+  header p {
+    font-size: 1.2rem;
+    color: rgba(200, 220, 255, 0.85);
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .depth-container {
+    position: fixed;
+    left: 20px;
+    top: 50px;
+    bottom: 50px;
+    width: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    font-family: monospace;
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .depth-container span {
+    transition: all 0.3s ease;
+    pointer-events: auto;
+  }
+
+  .depth-container span:hover {
+    color: #6f2ff0;
+    transform: scale(1.2);
+  }
+
+  main {
+    margin-left: 120px;
+    padding: 20px 40px;
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 80px;
+  }
+
+  .card {
+    background: linear-gradient(145deg, #05101a, #000c12);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(111, 47, 240, 0.7);
+  }
+
+  .card i {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+  }
+
+  .card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    line-height: 1.5;
+    font-size: 1rem;
+  }
+
+  /* Icon colors */
+  .light { color: #f1c40f; }
+  .pressure { color: #e74c3c; }
+  .temperature { color: #3498db; }
+  .oxygen { color: #2ecc71; }
+  .seafloor { color: #9b59b6; }
+  .anglerfish { color: #e67e22; }
+  .gulper { color: #1abc9c; }
+  .dumbo { color: #f39c12; }
+  .vampire { color: #8e44ad; }
+  .isopod { color: #16a085; }
+  .fangtooth { color: #c0392b; }
+  .dragonfish { color: #2980b9; }
+  .cookiecutter { color: #d35400; }
+  .snipeeel { color: #27ae60; }
+  .yeticrab { color: #9b59b6; }
+
+  footer {
+    text-align: center;
+    padding: 50px 20px;
+    color: rgba(200, 220, 255, 0.7);
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Abyss Zone</h1>
+  <p>The dark, near-freezing world between 4000m and 6000m deep. Sunlight never reaches here, yet life survives in extreme pressure and endless night.</p>
+</header>
+
+<div class="depth-container" id="depthBar"></div>
+
+<main>
+  <!-- Basic conditions -->
+  <section>
+    <div class="card">
+      <i class="fas fa-sun light"></i>
+      <h3>Light</h3>
+      <p>No sunlight reaches this zone. Bioluminescence is the only source of light, creating a surreal underwater glow.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-compress pressure"></i>
+      <h3>Pressure</h3>
+      <p>Immense pressure — over 600 times that at the surface — crushes most life forms, making only specially adapted creatures survive.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-thermometer-half temperature"></i>
+      <h3>Temperature</h3>
+      <p>Water stays near freezing, around 2–3°C. The cold slows metabolism, and food scarcity makes survival a constant struggle.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-wind oxygen"></i>
+      <h3>Oxygen</h3>
+      <p>Cold waters carry oxygen, but energy conservation is crucial; many animals have slow movements and efficient respiratory systems.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-mountain seafloor"></i>
+      <h3>Seafloor</h3>
+      <p>The abyss features vast plains, occasional volcanic ridges, hydrothermal vents, and deep trenches that host unique ecosystems.</p>
+    </div>
+  </section>
+
+  <!-- Creatures -->
+  <section>
+    <div class="card">
+      <i class="fas fa-fish anglerfish"></i>
+      <h3>𝕬𝖓𝖌𝖑𝖊𝖗𝖋𝖎𝖘𝖍</h3>
+      <p>Uses a glowing lure to attract prey in pitch darkness, one of nature’s most eerie hunters.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-fish gulper"></i>
+      <h3>𝕲𝖚𝖑𝖕𝖊𝖗 𝕰𝖊𝖑</h3>
+      <p>Has an enormous mouth that can swallow prey larger than itself, and a bioluminescent tail to lure prey.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-octopus dumbo"></i>
+      <h3>𝕯𝖚𝖒𝖇𝖔 𝕺𝖈𝖙𝖔𝖕𝖚𝖘</h3>
+      <p>A rare octopus with ear-like fins, floating gracefully in crushing depths and feeding on small invertebrates.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-ghost vampire"></i>
+      <h3>𝖁𝖆𝖒𝖕𝖎𝖗𝖊 𝕾𝖖𝖚𝖎𝖉</h3>
+      <p>Living fossil with glowing arms, gliding silently to avoid predators in the deep.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-bug isopod"></i>
+      <h3>𝕲𝖎𝖆𝖓𝖙 𝕴𝖘𝖔𝖕𝖔𝖉</h3>
+      <p>Massive relatives of pill bugs, scavenging on the seafloor for fallen carcasses.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-fish fangtooth"></i>
+      <h3>𝕱𝖆𝖓𝖌𝖙𝖔𝖔𝖙𝖍</h3>
+      <p>One of the deepest-living fish, with huge teeth relative to body size for ambushing prey.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-fish dragonfish"></i>
+      <h3>𝕯𝖗𝖆𝖌𝖔𝖓𝖋𝖎𝖘𝖍</h3>
+      <p>Has photophores and transparent teeth; ambushes prey in absolute darkness.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-fish cookiecutter"></i>
+      <h3>𝕮𝖔𝖔𝖐𝖎𝖊𝖈𝖚𝖙𝖙𝖊𝖗 𝕾𝖍𝖆𝖗𝖐</h3>
+      <p>Takes circular bites from larger animals, leaving distinctive wounds behind.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-fish snipeeel"></i>
+      <h3>Snipe Eel</h3>
+      <p>Slender eel with a long beak-like mouth, snatching small prey quickly in deep currents.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-spider yeticrab"></i>
+      <h3>Yeti Crab</h3>
+      <p>Discovered near hydrothermal vents, covered in hairy claws, farming bacteria for food.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Ocean Science — Abyss Zone Exploration
+</footer>
+
+<script>
+  // Generate depth numbers
+  const depthBar = document.getElementById('depthBar');
+  const minDepth = 4000;
+  const maxDepth = 6000;
+  const step = 200;
+  const depths = [];
+  for(let d = minDepth; d <= maxDepth; d += step){
+    const span = document.createElement('span');
+    span.textContent = d + ' m';
+    depthBar.appendChild(span);
+    depths.push(span);
+  }
+
+  // Scroll highlight
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const ratio = scrollTop / docHeight;
+    const index = Math.floor(ratio * depths.length);
+    depths.forEach((span, i) => {
+      if(i <= index) span.style.color = '#6f2ff0';
+      else span.style.color = 'var(--muted)';
+    });
+  });
+</script>
+
+</body>
+</html>

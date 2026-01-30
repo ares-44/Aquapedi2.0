@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aquapedia — Explore the Oceans</title>
+<meta name="description" content="Aquapedia — a sci-fi ocean encyclopedia. Dive into layers, facts, games and more." />
+<style>
+  :root{
+    --bg-dark:#001a33;
+    --bg-light:#003366;
+    --accent:#00ccff;
+    --text:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:linear-gradient(to bottom,var(--bg-light),var(--bg-dark));
+    font-family:sans-serif;
+    color:var(--text);
+    overflow-x:hidden;
+    text-align:center;
+  }
+
+  /* Video background */
+  video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1; /* background */
+  }
+
+  /* Hero */
+  header.hero {
+    padding: 120px 20px;
+    text-align: center;
+    animation: fadeDown 1s ease forwards;
+  }
+  .site-title {
+    font-size: 5.5rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+   
+  }
+  .lead {
+    max-width: 800px;
+    margin: 0 auto 25px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+
+  /* Search */
+  .search-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+  }
+  .search-field {
+    padding: 10px 15px;
+    width: 280px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+  }
+  .search-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    background: var(--accent);
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* Sections */
+  section.content {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeUp 1s ease forwards;
+  }
+  section.content:nth-of-type(1){animation-delay:1s;}
+  section.content:nth-of-type(2){animation-delay:2s;}
+  section.content:nth-of-type(3){animation-delay:3s;}
+  section.content:nth-of-type(4){animation-delay:4s;}
+
+  /* Footer (no black bg) */
+  footer {
+    margin:50px 0;
+  }
+  footer a {
+    margin:0 10px;
+    color:var(--accent);
+    text-decoration:none;
+  }
+  footer a:hover { color:#fff; }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from{opacity:0;transform:translateY(-30px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes fadeUp {
+    from{opacity:0;transform:translateY(50px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #00ccff, 0 0 20px #0099cc; }
+    to   { text-shadow: 0 0 20px #00ffff, 0 0 30px #00ccff; }
+  }
+
+  /* Search highlight */
+  span.search-highlight {
+    background: yellow;
+    color: #000;
+    font-weight: bold;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  span.search-highlight.first-result {
+    outline: 2px solid #fff;
+  }
+</style>
+</head>
+<body>
+
+  <section id="hero">
+  <!-- Background Video -->
+  <video id="bgVideo" autoplay muted loop>
+    <source src="ocean.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  
+
+  <header class="hero">
+    <div class="hero-inner container">
+      <h1 class="site-title">AQUAPEDIA</h1>
+      <p class="lead">AQᴜᴀᴘᴇᴅɪᴀ ɪꜱ ʏᴏᴜʀ ɢᴀᴛᴇᴡᴀʏ ᴛᴏ ᴛʜᴇ ᴍʏꜱᴛᴇʀɪᴇꜱ ᴏꜰ ᴡᴀᴛᴇʀ — ᴀ ʟɪᴠɪɴɢ ʟɪʙʀᴀʀʏ ʙᴇɴᴇᴀᴛʜ ᴛʜᴇ ᴡᴀᴠᴇꜱ ᴡʜᴇʀᴇ ᴏᴄᴇᴀɴꜱ ꜱᴘᴇᴀᴋ, ʀɪᴠᴇʀꜱ ʀᴇᴠᴇᴀʟ ᴛʜᴇɪʀ ꜱᴇᴄʀᴇᴛꜱ, ᴀɴᴅ ᴇᴠᴇʀʏ ᴅʀᴏᴘ ʜᴏʟᴅꜱ ᴀ ꜱᴛᴏʀʏ.</p>
+
+      <!-- SEARCH: visible and functional -->
+       
+      <div class="search-wrap" id="searchWrap">
+        <input id="searchInput" class="search-field" placeholder="Search animals, layers, zones, facts..." aria-label="Search">
+        <button id="searchButton" class="search-btn" title="Search">Search</button>
+      </div>
+
+
+      
+
+
+  <main class="container">
+
+    <!-- Categories / Zones (clickable to your pages) -->
+    <!-- Zones & Categories -->
+
+<section>
+  <!-- Main Heading & Subheading -->
+   
+  <h2 class="center heading">ⱿꝊ𐌍𐌄𐌔 & 𐌂𐌀𐌕𐌄ᏵꝊ𐌓𐌉𐌄𐌔</h2>
+  <p class="center subheading">ℭ𝔩𝔦𝔠𝔨 𝔞 𝔠𝔞𝔯𝔡 𝔱𝔬 𝔬𝔭𝔢𝔫 𝔱𝔥𝔢 𝔭𝔞𝔤𝔢 𝔣𝔬𝔯 𝔱𝔥𝔞𝔱 𝔷𝔬𝔫𝔢.</p>
+
+  <!-- Zones -->
+  <div class="zones-container">
+    <a class="zone-card" href="freshwater.html">
+      <i class="fas fa-water zone-icon freshwater"></i>
+      <h3>𝔉𝔯𝔢𝔰𝔥𝔴𝔞𝔱𝔢𝔯</h3>
+      <small>𝖱𝗂𝗏𝖾𝗋𝗌 • 𝖫𝖺𝗄𝖾𝗌 • 𝖲𝗍𝗋𝖾𝖺𝗆𝗌</small>
+    </a>
+
+    <a class="zone-card" href="saltwater.html">
+      <i class="fas fa-fish zone-icon saltwater"></i>
+      <h3>𝔖𝔞𝔩𝔱𝔴𝔞𝔱𝔢𝔯</h3>
+      <small>𝖮𝖼𝖾𝖺𝗇𝗌 & 𝖢𝗈𝖺𝗌𝗍𝗌</small>
+    </a>
+
+    <a class="zone-card" href="deepsea.html">
+      <i class="fas fa-anchor zone-icon deepsea"></i>
+      <h3>𝔇𝔢𝔢𝔭 𝔖𝔢𝔞</h3>
+      <small>𝖬𝗂𝖽𝗇𝗂𝗀𝗁𝗍 & 𝖠𝖻𝗒𝗌𝗌</small>
+    </a>
+
+    <a class="zone-card" href="coral.html">
+      <i class="fas fa-fan zone-icon coral"></i>
+      <h3>ℭ𝔬𝔯𝔞𝔩 & ℜ𝔢𝔢𝔣𝔰</h3>
+      <small>𝖪𝖾𝗅𝗉 & 𝖢𝗈𝖗𝖺𝗅 𝖥𝗈𝗋𝖾𝗌𝗍𝗌</small>
+    </a>
+
+    <a class="zone-card" href="polarwater.html">
+      <i class="fas fa-icicles zone-icon polar"></i>
+      <h3>𝔓𝔬𝔩𝔞𝔯 𝔚𝔞𝔱𝔢𝔯𝔰</h3>
+      <small>𝖠𝗋𝖼𝗍𝗂𝖼 • 𝖠𝗇𝗍𝖺𝗋𝖼𝗍𝗂𝖼</small>
+    </a>
+ 
+
+<a class="zone-card" href="videos.html">
+  <i class="fas fa-video zone-icon videos"></i>
+  <h3>videos</h3>
+  <small>videos</small>
+</a>
+</div>
+</section>
+
+<!-- Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* Main Heading */
+.heading {
+  font-size: 45px; /* bigger heading */
+  margin-bottom: 20px;
+  text-align: center;
+  color: #00c3ff;
+ 
+  
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 10px #00c3ff, 0 0 20px #00f0ff; }
+  50% { text-shadow: 0 0 20px #00c3ff, 0 0 40px #00f0ff, 0 0 60px #00ffff; }
+  100% { text-shadow: 0 0 10px #091316, 0 0 20px #00f0ff; }
+}
+
+/* Subheading */
+.subheading {
+  font-size: 26px;
+  color: #ddd;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Zones Container */
+.zones-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: nowrap;
+}
+
+/* Zone Cards */
+.zone-card {
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  border-radius: 20px;
+  width: 160px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.zone-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 15px 40px rgba(0,255,255,0.6);
+}
+
+/* Ripple Glow Effect */
+.zone-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(214, 248, 248, 0.2) 10%, transparent 70%);
+  transform: scale(0);
+  transition: transform 0.6s ease;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.zone-card:hover::before {
+  transform: scale(1);
+}
+
+/* Icons */
+.zone-icon {
+  font-size: 60px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 5px black);
+}
+
+/* Icon Colors */
+.freshwater { color: #00bfff; }
+.saltwater  { color: #1e90ff; }
+.deepsea    { color: #8a05e8; }
+.coral      { color: #ff6347; }
+.polar      { color: #87ceeb; }
+
+/* Titles */
+.zone-card h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+}
+
+.zone-card small {
+  font-size: 12px;
+  color: #aaa;
+}
+</style>
+
+
+
+
+    <!-- Ocean Layers - centered -->
+    <!-- Ocean Layers Section -->
+<section class="ocean-layers">
+  <h2 class="center">Ꝋ𐌂𐌄𐌀𐌍 𐌋𐌀𐌙𐌄𐌓𐌔</h2>
+  <p class="center">𐌁𐌄𐌍𐌄𐌀𐌕𐋅 𐌕𐋅𐌄 Ꮤ𐌀ᕓ𐌄𐌔 </p>
+  <div class="layers-row">
+
+    <a class="layer-card blue" href="sunlitzone.html">
+      <div class="icon"><i class="fas fa-sun"></i></div>
+      <strong>𐌔𝔲𝔫𝔩𝔦𝔱 𝔷𝔬𝔫𝔢</strong>
+      <div class="small">0–200 m</div>
+    </a>
+
+    <a class="layer-card cyan" href="twilight.html">
+      <div class="icon"><i class="fas fa-adjust"></i></div>
+      <strong>𐌕𝔴𝔦𝔩𝔦𝔤𝔥𝔱 𝔷𝔬𝔫𝔢</strong>
+      <div class="small">200–1000 m</div>
+    </a>
+
+    <a class="layer-card purple" href="midnightzone.html">
+      <div class="icon"><i class="fas fa-moon"></i></div>
+      <strong>𐌌𝔦𝔡𝔫𝔦𝔤𝔥𝔱 𝔷𝔬𝔫𝔢</strong>
+      <div class="small">1000–4000 m</div>
+    </a>
+
+    <a class="layer-card navy" href="abyss.html">
+      <div class="icon"><i class="fas fa-water"></i></div>
+      <strong>𐌀𐌁𐌙𐌔𐌔</strong>
+      <div class="small">4000+ m</div>
+    </a>
+
+    <a class="layer-card green" href="hadal.html">
+      <div class="icon"><i class="fas fa-anchor"></i></div>
+      <strong>ℌ𝔞𝔡𝔞𝔩 ℨ𝔬𝔫𝔢</strong>
+      <div class="small">6000+ m</div>
+    </a>
+
+  </div>
+</section>
+
+
+<!-- FINMART & DECORATION SECTION -->
+<section class="shop-categories">
+  <h2 class="center heading">🛒 Shopping Time</h2>
+  <p class="center subheading">Choose a category to explore</p>
+
+  <div class="shop-grid">
+
+    <!-- FINMART -->
+    <a class="category-card finmart" href="cook.html"> <!-- Replace with your link -->
+      <i class="fas fa-fish category-icon"></i>
+      <h3>Finmart</h3>
+      <small>Groceries, Seafood & More</small>
+    </a>
+
+    <!-- DECORATION -->
+    <a class="category-card decoration" href="decorate.html"> <!-- Replace with your link -->
+      <i class="fas fa-landmark category-icon"></i>
+      <h3>Decoration</h3>
+      <small>Oceanic Decor & Accessories</small>
+    </a>
+
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+.shop-categories {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.shop-categories .heading {
+  font-size: 2.5rem;
+  color: #00ccff;
+  margin-bottom: 10px;
+}
+
+.shop-categories .subheading {
+  font-size: 1.1rem;
+  color: #ddd;
+  margin-bottom: 30px;
+}
+
+.shop-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.category-card {
+  width: 180px;
+  background: rgba(255,255,255,0.05); /* Transparent card */
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 25px 15px;
+  text-decoration: none;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.category-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0,204,255,0.5);
+  border-color: #00ccff;
+}
+
+.category-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,204,255,0.2) 10%, transparent 70%);
+  transform: scale(0);
+  transition: transform 0.6s ease;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.category-card:hover::before {
+  transform: scale(1);
+}
+
+.category-icon {
+  font-size: 50px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 5px black);
+}
+
+.category-card h3 {
+  margin: 10px 0 5px;
+  font-size: 20px;
+}
+
+.category-card small {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* Color per category */
+.finmart .category-icon { color: #00bfff; } 
+.decoration .category-icon { color: #39ffcc; } 
+</style>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+<!-- CSS -->
+<style>
+.ocean-layers {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.ocean-layers h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #00c3ff;
+}
+
+.ocean-layers p {
+  font-size: 1.1rem;
+  margin-bottom: 50px;
+  color: rgba(200,240,250,0.9);
+}
+
+.layers-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: nowrap;
+  padding: 0 30px;
+  overflow: visible;
+}
+
+/* Card styling */
+.layer-card {
+  width: 180px;
+  height: 240px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 20px;
+  padding: 20px 15px;
+  color: #fff;
+  position: relative;
+  overflow: visible;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.layer-card:hover {
+  transform: scale(1.07);
+  box-shadow: 0 15px 45px rgba(0,0,0,0.7);
+}
+
+/* Glow ripple */
+.layer-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 10%, transparent 70%);
+  transform: scale(0);
+  transition: transform 0.6s ease;
+  border-radius: 50%;
+}
+
+.layer-card:hover::before {
+  transform: scale(1);
+}
+
+/* Icon */
+.icon {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  display: block;
+  text-shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+}
+
+/* Small label */
+.small {
+  font-size: 0.9rem;
+  margin-top: 8px;
+  color: rgba(200,240,250,0.85);
+}
+
+/* Color themes */
+.blue .icon { color: #00c3ff; }
+.cyan .icon { color: #00ffe5; }
+.purple .icon { color: #c300ff; }
+.navy .icon { color: #001f4d; }
+.green .icon { color: #39ff14; }
+</style>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!-- Quick Stats (5) -->
+<!-- Quick Ocean Stats -->
+<section class="quick-stats">
+  <h2 class="center"> 𐌒𐌵𐌉𐌂𐌊 Ꝋ𐌂𐌄𐌀𐌍 𐌔𐌕𐌀𐌕𐌔</h2>
+  <div class="stats-row">
+
+    <div class="stat-card blue" data-fact="">
+      <div class="icon"><i class="fas fa-globe"></i></div>
+      <div class="num" data-target="71">0</div>
+      <div class="label">𝔈𝔞𝔯𝔱𝔥 𝔠𝔬𝔳𝔢𝔯𝔢𝔡 𝔟𝔶 𝔬𝔠𝔢𝔞𝔫 (%)</div>
+    </div>
+
+    <div class="stat-card cyan" data-fact="">
+      <div class="icon"><i class="fas fa-water"></i></div>
+      <div class="num" data-target="11035">0</div>
+      <div class="label">𝔈𝔞𝔯𝔱𝔥 𝔠𝔬𝔳𝔢𝔯𝔢𝔡 𝔟𝔶 𝔬𝔠𝔢𝔞𝔐𝔞𝔵 𝔇𝔢𝔭𝔱𝔥 (𝔪) - ℭ𝔥𝔞𝔩𝔩𝔢𝔫𝔤𝔢𝔯 𝔇𝔢𝔢𝔭</div>
+    </div>
+
+    <div class="stat-card green" data-fact="">
+      <div class="icon"><i class="fas fa-fish"></i></div>
+      <div class="num" data-target="230000">0</div>
+      <div class="label">𝔎𝔫𝔬𝔴𝔫 𝔐𝔞𝔯𝔦𝔫𝔢 𝔖𝔭𝔢𝔠𝔦𝔢𝔰</div>
+    </div>
+
+    <div class="stat-card purple" data-fact="">
+      <div class="icon"><i class="fas fa-search"></i></div>
+      <div class="num" data-target="2">0</div>
+      <div class="label">𝔒𝔠𝔢𝔞𝔫 𝔈𝔵𝔭𝔩𝔬𝔯𝔢𝔡 (%)</div>
+    </div>
+
+    <div class="stat-card orange" data-fact="">
+      <div class="icon"><i class="fas fa-tint"></i></div>
+      <div class="num" data-target="97">0</div>
+      <div class="label">𝔈𝔞𝔯𝔱𝔥’𝔰 𝔚𝔞𝔱𝔢𝔯 𝔦𝔫 𝔒𝔠𝔢𝔞𝔫𝔰 (%)</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+.quick-stats {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.quick-stats h2 {
+  font-size: 3rem;
+  margin-bottom: 50px;
+  color: #00c3ff; /* Aqua heading */
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between; /* keeps all 5 in a row */
+  gap: 20px;
+  flex-wrap: nowrap; /* prevent wrapping */
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Card styling */
+.stat-card {
+  flex: 1; /* evenly distribute space */
+  min-width: 180px;
+  height: px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 20px;
+  padding: 25px 15px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.stat-card:hover {
+  transform: rotateX(10deg) rotateY(10deg) scale(1.05);
+}
+
+/* Glow ripple */
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 10%, transparent 70%);
+  transform: scale(0);
+  transition: transform 0.6s ease;
+  border-radius: 50%;
+}
+
+.stat-card:hover::before {
+  transform: scale(1);
+}
+
+/* Icon styling */
+.icon {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+}
+
+/* Number */
+.num {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+/* Tooltip */
+.stat-card::after {
+  content: attr(data-fact);
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+
+.stat-card:hover::after {
+  bottom: -10px;
+  opacity: 1;
+}
+
+/* Color themes */
+.blue .icon { color: #00c3ff; }
+.cyan .icon { color: #00ffe5; }
+.green .icon { color: #39ff14; }
+.purple .icon { color: #c300ff; }
+.orange .icon { color: #ff9800; }
+</style>
+
+<!-- JS -->
+<script>
+// Count-up effect
+const counters = document.querySelectorAll('.num');
+const speed = 200; 
+
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const increment = Math.ceil(target / speed);
+
+    if(count < target){
+      counter.innerText = count + increment;
+      setTimeout(updateCount, 20);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  updateCount();
+});
+</script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!-- Footer Social Icons -->
+
+
+  <h3 style="color:#fff; font-family:Arial, sans-serif; margin-bottom:20px;">Follow Us</h3>
+
+  <div class="icons">
+    <a href="https://www.facebook.com" target="_blank" style="--color:#1877F2;"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com" target="_blank" style="--color:#cd0a2e;"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://www.snapchat.com" target="_blank" style="--color:#FFFC00;"><i class="fa-brands fa-snapchat"></i></a>
+    <a href="https://www.tiktok.com" target="_blank" style="--color:#69C9D0;"><i class="fa-brands fa-tiktok"></i></a>
+    <a href="https://www.whatsapp.com" target="_blank" style="--color:#25D366;"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+
+  <!-- Font Awesome link for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    .icons {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .icons a {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      font-size: 22px;
+      color: var(--color);
+      text-decoration: none;
+      transition: 0.4s ease;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .icons a::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--color);
+      transform: scale(0.9);
+      z-index: -1;
+      opacity: 0;
+      transition: 0.4s;
+    }
+
+    .icons a:hover {
+      color: #111;
+      background: var(--color);
+      box-shadow: 0 0 25px var(--color);
+      transform: scale(1.2); /* makes icon larger on hover */
+    }
+
+    .icons a:hover::before {
+      transform: scale(1.3);
+      opacity: 0.6;
+      box-shadow: 0 0 40px var(--color), 0 0 80px var(--color);
+    }
+  </style>
+
+
+    
+   
+
+  </footer>
+
+<script>
+/* =========================
+  Single-file JS - all interactivity
+  - show hero actions after search animation
+  - working search (filters/highlights available items)
+  - facts cycling and random facts
+  - stats counters on view
+  - guess-the-animal game (show name first, build options, reset)
+  - interactive food-chain (drag/drop with sci-fi reveal)
+  - mysterious egg reveal
+  ========================= */
+
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* ---------- Show Dive & Map after search animation ends ---------- */
+  const searchWrap = $('#searchWrap');
+  const heroActions = document.getElementById('heroActions');
+  // When searchWrap animation ends, reveal heroActions
+  searchWrap.addEventListener('animationend', () => {
+    heroActions.classList.add('show');
+    heroActions.setAttribute('aria-hidden','false');
+  });
+
+  
+  
+
+  
+</script
+</body>
+</body>
+</html>

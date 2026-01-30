@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>𝔖𝔞𝔩𝔱𝔴𝔞𝔱𝔢𝔯 𝔄𝔫𝔦𝔪𝔞𝔩𝔰 — 𝔈𝔫𝔠𝔶𝔠𝔩𝔬𝔭𝔢𝔡𝔦𝔞</title>
+  <style>
+    :root{
+      --deep-1:#0b0f19;
+      --deep-2:#151b2f;
+      --accent:#00b4ff;
+      --card-bg:#1e2438;
+      --muted:#dce7ff;
+      --glass: rgba(255,255,255,0.08);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 20% 10%, var(--deep-1), var(--deep-2));
+      color:var(--muted);
+    }
+
+    header{text-align:center;padding:28px 18px 10px}
+    h1{
+      margin:0;
+      font-size:2.3rem;
+      letter-spacing:0.6px;
+      color:var(--accent);
+      opacity:0;
+      transform:translateY(-30px);
+    }
+    p.lead{
+      margin:8px 0 0;
+      opacity:0.8;
+    }
+
+    .toolbar{display:flex;justify-content:center;padding:18px}
+    .search{display:flex;gap:8px;width:min(980px,92%);background:var(--glass);padding:10px 12px;border-radius:999px;align-items:center}
+    .search input{border:0;outline:none;background:transparent;flex:1;font-size:1rem;padding:8px 6px;color:var(--muted)}
+    .search .count{font-size:0.9rem;padding:6px 10px;background:rgba(255,255,255,0.1);border-radius:999px}
+    .clear-btn{border:0;background:transparent;cursor:pointer;padding:6px;color:var(--accent);font-weight:600}
+
+    .grid{padding:18px;display:grid;grid-template-columns: repeat(3, 1fr);gap:18px;max-width:1200px;margin:12px auto 48px}
+
+    /* flip card */
+    .card{perspective:1100px;opacity:0;transform:translateY(40px)}
+    .card-inner{position:relative;width:100%;height:320px;transition: transform 0.7s cubic-bezier(.2,.9,.3,1);transform-style:preserve-3d;border-radius:var(--radius)}
+    .card:hover .card-inner{transform:rotateY(180deg)}
+    .card-face{position:absolute;inset:0;border-radius:var(--radius);backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column}
+    .card-front{background:var(--card-bg)}
+    .card-front img{width:100%;height:70%;object-fit:cover}
+    .card-front .title{padding:12px;font-weight:700;font-size:1.05rem;color:var(--accent)}
+    .card-front .subtitle{padding:0 12px 12px;font-size:0.9rem;opacity:0.9}
+    .card-back{transform:rotateY(180deg);background:#11192d;padding:14px;color:var(--muted)}
+    .card-back h3{margin:0 0 8px;color:var(--accent)}
+
+    footer{max-width:1100px;margin:0 auto 40px;padding:18px}
+    .facts{background:#1a2138;padding:18px;border-radius:12px}
+    .facts h2{margin:0 0 12px;color:var(--accent)}
+    .facts ul{margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .facts li{list-style:none;background:#222b45;padding:12px;border-radius:10px;opacity:0;transform:translateY(20px)}
+
+    /* animations */
+    @keyframes fadeDown{to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="pageTitle">Saltwater Animals</h1>
+    <p class="lead">Ocean & coastal life —  saltwater species with interactive flip-cards and a search tool.</p>
+  </header>
+
+
+
+
+  <main>
+    <section class="grid" id="animalGrid">
+
+      <div class="card"><div class="card-inner">
+        <div class="card-face card-front">
+          <img src="https://c4.wallpaperflare.com/wallpaper/934/523/722/animals-shark-underwater-great-white-shark-wallpaper-preview.jpg" alt="Shark">
+          <div class="title">Shark</div>
+          <div class="subtitle">Powerful predator</div>
+        </div>
+        <div class="card-face card-back">
+          <h3>Shark𝕾𝖍𝖆𝖗𝖐</h3>
+          <p>Sharks are apex predators vital to marine ecosystems.</p>
+        </div>
+      </div></div>
+
+      <div class="card"><div class="card-inner">
+        <div class="card-face card-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Tursiops_truncatus_01.jpg/500px-Tursiops_truncatus_01.jpg" alt="Dolphin">
+          <div class="title">𝕯𝖔𝖑𝖕𝖍𝖎𝖓</div>
+          <div class="subtitle">Intelligent mammal</div>
+        </div>
+        <div class="card-face card-back">
+          <h3>𝕯𝖔𝖑𝖕𝖍𝖎𝖓</h3>
+          <p>Dolphins are highly intelligent and social animals.</p>
+        </div>
+      </div></div>
+
+      <div class="card"><div class="card-inner">
+        <div class="card-face card-front">
+          <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/2/the-octopus-joachim-g-pinkawa.jpg" alt="Octopus">
+          <div class="title">𝕺𝖈𝖙𝖔𝖕𝖚𝖘</div>
+          <div class="subtitle">Master of disguise</div>
+        </div>
+        <div class="card-face card-back">
+          <h3>𝕺𝖈𝖙𝖔𝖕𝖚𝖘</h3>
+          <p>Octopuses can change color and texture to blend in.</p>
+        </div>
+      </div></div>
+      
+      <div class="card" data-name="Great White Shark" data-tags="shark,predator,pelagic">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://as2.ftcdn.net/jpg/04/55/12/29/1000_F_455122919_kgKy9MTvV8twqrgbEuqtWRGJRsMDiPHU.jpg" alt="Great White Shark"></div>
+            <div class="title">𝕲𝖗𝖊𝖆𝖙 𝖂𝖍𝖎𝖙𝖊 𝕾𝖍𝖆𝖗𝖐</div>
+            <div class="subtitle">Large oceanic predator</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content"><h3>𝕲𝖗𝖊𝖆𝖙 𝖂𝖍𝖎𝖙𝖊 𝕾𝖍𝖆𝖗𝖐</h3>
+            <p>One of the top marine predators with powerful jaws and keen senses. Found in coastal and offshore waters worldwide.</p>
+            <div class="meta">Diet: marine mammals & fish • Size: up to ~6 m+</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-name="Blue Whale" data-tags="mammal,whale,filter feeder">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://as2.ftcdn.net/v2/jpg/14/24/60/47/1000_F_1424604745_HjvYzrXtfbxDZd4PWzVHz2SMrEjdXR4p.jpg" alt="Blue Whale"></div>
+            <div class="title">𝕭𝖑𝖚𝖊 𝖂𝖍𝖆𝖑𝖊</div>
+            <div class="subtitle">Largest animal ever</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content"><h3>𝕭𝖑𝖚𝖊 𝖂𝖍𝖆𝖑𝖊</h3>
+            <p>The blue whale is the largest animal that has ever lived, feeding on huge amounts of krill using baleen plates.</p>
+            <div class="meta">Diet: krill • Size: up to 30 m • Status: Endangered</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-name="Clownfish" data-tags="fish,reef,symbiosis">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://as1.ftcdn.net/v2/jpg/15/78/28/50/1000_F_1578285052_nJF4yuciXZlKu64VZpSdauP3Upzb8Qyo.jpg" alt="Clownfish"></div>
+            <div class="title">𝕮𝖑𝖔𝖜𝖓𝖋𝖎𝖘𝖍</div>
+            <div class="subtitle">Colorful reef fish living with anemones</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content"><h3>𝕮𝖑𝖔𝖜𝖓𝖋𝖎𝖘𝖍</h3>
+            <p>Clownfish form mutualistic relationships with sea anemones, gaining protection while providing cleaning and nutrients.</p>
+            <div class="meta">Diet: omnivorous • Habitat: coral reefs</div></div>
+          </div>
+        </div>
+      </div>
+
+      
+
+     
+    </section>
+  </main>
+
+  <footer>
+    <div class="facts">
+      <h2>Interesting Ocean Facts</h2>
+      <ul id="factsList">
+        <li>The ocean covers more than 70% of Earth's surface.</li>
+        <li>Over 80% of the ocean remains unexplored.</li>
+        <li>The Mariana Trench is the deepest oceanic trench.</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Animate heading
+      const title = document.getElementById("pageTitle");
+      title.style.animation = "fadeDown 1s ease forwards";
+
+      // Animate search bar after heading
+      setTimeout(() => {
+        const search = document.getElementById("searchBar");
+        search.style.animation = "fadeUp 1s ease forwards";
+      }, 600);
+
+      // Animate cards one by one
+      const cards = document.querySelectorAll(".card");
+      cards.forEach((card, i) => {
+        setTimeout(() => {
+          card.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+          card.style.opacity = 1;
+          card.style.transform = "translateY(0)";
+        }, 1000 + i * 300);
+      });
+
+      // Animate facts after cards
+      const facts = document.querySelectorAll("#factsList li");
+      facts.forEach((fact, i) => {
+        setTimeout(() => {
+          fact.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+          fact.style.opacity = 1;
+          fact.style.transform = "translateY(0)";
+        }, 2000 + cards.length * 300 + i * 400);
+      });
+    });
+  </script>
+</body>
+</html>

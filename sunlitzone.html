@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝔖𝔲𝔫𝔩𝔦𝔱 ℨ𝔬𝔫𝔢 — 𝔒𝔠𝔢𝔞𝔫 𝔏𝔞𝔶𝔢𝔯𝔰</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg1:#1b1e2a; 
+  --bg2:#2c2f3c; 
+  --accent:#f0c674; 
+  --card:#3b3f55; 
+  --muted:#f5f5f5; 
+  --radius:15px;
+}
+
+/* Reset & Body */
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(to bottom, var(--bg1), var(--bg2));
+  color: var(--muted);
+  overflow-x: hidden;
+}
+
+/* Header */
+header{
+  text-align:center;
+  padding: 50px 20px 20px;
+}
+header h1{
+  font-size: 3rem;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+header p.lead{
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  color: rgba(245,245,245,0.85);
+  line-height: 1.6;
+}
+
+/* Main Sections */
+main{
+  padding: 0 40px 100px;
+}
+section{
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: rgba(59,63,85,0.7);
+}
+section h2{
+  color: var(--accent);
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+section p, section ul{
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+section ul li{
+  margin-bottom: 8px;
+}
+
+/* Cards Grid */
+.cards-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+.card{
+  background: var(--card);
+  padding: 20px;
+  text-align:center;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+}
+.card:hover{
+  transform: rotateY(10deg) scale(1.05);
+}
+.card .icon{
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+.card.yellow .icon{color:#f0c674;}
+.card.blue .icon{color:#61afef;}
+.card.green .icon{color:#98c379;}
+.card.orange .icon{color:#d19a66;}
+.card.purple .icon{color:#c678dd;}
+.card.red .icon{color:#e06c75;}
+.card.cyan .icon{color:#56b6c2;}
+.card .title{
+  font-size:1.2rem;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.card .desc{
+  font-size:0.95rem;
+  line-height:1.4;
+}
+
+/* Thermometer */
+.thermometer-container{
+  position: fixed;
+  right: 30px;
+  top: 60px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+.thermometer-bg{
+  width: 14px;
+  flex-grow:1;
+  background: rgba(255,255,255,0.1);
+  border-radius:20px;
+  position: relative;
+  overflow: hidden;
+}
+.mercury{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:0%;
+  background:#f0c674;
+  border-radius:20px;
+  transition: height 0.3s ease-out;
+}
+.mercury-glow{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:0%;
+  background: rgba(240,198,116,0.5);
+  border-radius:20px;
+  filter: blur(6px);
+  pointer-events: none;
+  transition: height 0.3s ease-out;
+}
+.depth-labels{
+  margin-left:10px;
+  display:flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height:80vh;
+}
+.depth-labels span{
+  color: rgba(245,245,245,0.5);
+  font-size:0.85rem;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+.depth-labels span.active{
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent),0 0 12px var(--accent);
+}
+@media (max-width:768px){
+  .thermometer-container{display:none;}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sunlit Zone</h1>
+  <p class="lead">The topmost ocean layer where sunlight penetrates, life thrives, photosynthesis occurs, and temperatures are relatively warm.</p>
+</header>
+
+<main>
+  <section>
+    <h2>Overview</h2>
+    <p>The Sunlit Zone, also called the Epipelagic Zone, ranges from 0 to roughly 200 meters deep. Sunlight enables photosynthesis, supporting the majority of ocean life.</p>
+  </section>
+
+  <section>
+    <h2>Key Characteristics</h2>
+    <ul>
+      <li>Sunlight reaches this layer; photosynthesis is possible.</li>
+      <li>Temperatures range from warm near the surface to cooler near 200 m.</li>
+      <li>High biodiversity including plankton, fishes, and marine mammals.</li>
+      <li>Water pressure is relatively low compared to deeper layers.</li>
+      <li>Strong influence from wind and surface currents.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Interesting Facts</h2>
+    <ul>
+      <li>Most oceanic food chains start here due to abundant sunlight and plankton.</li>
+      <li>Some species perform vertical migrations from Sunlit Zone to deeper layers at night.</li>
+      <li>Surface water temperatures affect weather and climate patterns.</li>
+      <li>Coral reefs are located in the shallowest part of this zone.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sunlit Zone Highlights</h2>
+    <div class="cards-grid">
+      <div class="card yellow">
+        <div class="icon"><i class="fas fa-sun"></i></div>
+        <div class="title">Sunlight</div>
+        <div class="desc">Supports photosynthesis and energy for food chains.</div>
+      </div>
+      <div class="card blue">
+        <div class="icon"><i class="fas fa-thermometer-three-quarters"></i></div>
+        <div class="title">Temperature</div>
+        <div class="desc">Warm near surface, gradually cooling with depth.</div>
+      </div>
+      <div class="card green">
+        <div class="icon"><i class="fas fa-water"></i></div>
+        <div class="title">Pressure</div>
+        <div class="desc">Low water pressure safe for most life forms.</div>
+      </div>
+      <div class="card orange">
+        <div class="icon"><i class="fas fa-fish"></i></div>
+        <div class="title">Marine Life</div>
+        <div class="desc">Fish, turtles, dolphins, and more thrive here.</div>
+      </div>
+      <div class="card purple">
+        <div class="icon"><i class="fas fa-seedling"></i></div>
+        <div class="title">Photosynthesis</div>
+        <div class="desc">Plankton and algae produce energy using sunlight.</div>
+      </div>
+      <div class="card red">
+        <div class="icon"><i class="fas fa-ship"></i></div>
+        <div class="title">Human Activities</div>
+        <div class="desc">Fishing, boating, and recreation occur in this zone.</div>
+      </div>
+      <div class="card cyan">
+        <div class="icon"><i class="fas fa-water"></i></div>
+        <div class="title">Currents</div>
+        <div class="desc">Wind and surface currents strongly influence this zone.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Thermometer Scroll -->
+<div class="thermometer-container">
+  <div class="thermometer-bg">
+    <div class="mercury"></div>
+    <div class="mercury-glow"></div>
+  </div>
+  <div class="depth-labels">
+    <span>0 m</span>
+    <span>50 m</span>
+    <span>100 m</span>
+    <span>150 m</span>
+    <span>200 m</span>
+  </div>
+</div>
+
+<script>
+const mercury = document.querySelector('.mercury');
+const mercuryGlow = document.querySelector('.mercury-glow');
+const depthSpans = document.querySelectorAll('.depth-labels span');
+
+window.addEventListener('scroll', ()=>{
+  const scrollTop = window.scrollY;
+  const maxScroll = document.body.scrollHeight - window.innerHeight;
+  const percent = Math.min(scrollTop / maxScroll, 1);
+  
+  mercury.style.height = (percent*100)+'%';
+  mercuryGlow.style.height = (percent*100)+'%';
+
+  depthSpans.forEach((span, idx)=>{
+    const depthPercent = idx/(depthSpans.length-1);
+    if(percent >= depthPercent-0.05 && percent < depthPercent+0.05){
+      span.classList.add('active');
+    } else {
+      span.classList.remove('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

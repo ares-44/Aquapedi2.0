@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>𝔈𝔵𝔭𝔩𝔬𝔯𝔢 𝔒𝔠𝔢𝔞𝔫 𝔐𝔞𝔭𝔰</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #e0f7fa, #006994);
+      margin: 0;
+      padding: 0;
+      color: #00334d;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #004d66;
+      margin-bottom: 10px;
+    }
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .search-box input {
+      padding: 10px;
+      width: 300px;
+      border-radius: 20px;
+      border: 1px solid #004d66;
+      font-size: 1em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .map-card {
+      perspective: 1000px;
+    }
+    .map-inner {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .map-card:hover .map-inner {
+      transform: rotateY(180deg);
+    }
+    .map-front, .map-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    .map-front {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-front img {
+      width: 100%;
+      height: 80%;
+      object-fit: cover;
+    }
+    .map-front h3 {
+      margin: 5px 0;
+      font-size: 1.2em;
+      color: #004d66;
+    }
+    .map-back {
+      background: #b3e5fc;
+      color: #00334d;
+      transform: rotateY(180deg);
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .facts {
+      background: #004d66;
+      color: white;
+      padding: 20px;
+      margin-top: 30px;
+    }
+    .facts h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .facts ul {
+      max-width: 800px;
+      margin: auto;
+      list-style: none;
+      padding: 0;
+    }
+    .facts ul li {
+      margin: 10px 0;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌍 Explore Ocean Maps</h1>
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Search for a map...">
+    </div>
+  </header>
+
+  <div class="grid" id="mapGrid">
+    <!-- 1 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Ocean_surface_map.png" alt="World Oceans">
+          <h3>World Oceans</h3>
+        </div>
+        <div class="map-back">
+          Map of all five major oceans covering 71% of Earth’s surface.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Pacific_Ocean.png" alt="Pacific Ocean">
+          <h3>Pacific Ocean</h3>
+        </div>
+        <div class="map-back">
+          Largest ocean, covering more area than all landmasses combined.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/Atlantic_Ocean.png" alt="Atlantic Ocean">
+          <h3>Atlantic Ocean</h3>
+        </div>
+        <div class="map-back">
+          Known for the Mid-Atlantic Ridge and important trade routes.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Indian_Ocean.png" alt="Indian Ocean">
+          <h3>Indian Ocean</h3>
+        </div>
+        <div class="map-back">
+          Warmest ocean, rich in biodiversity and monsoon influence.
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Southern_Ocean.png" alt="Southern Ocean">
+          <h3>Southern Ocean</h3>
+        </div>
+        <div class="map-back">
+          Surrounds Antarctica and drives global ocean currents.
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Arctic_Ocean.png" alt="Arctic Ocean">
+          <h3>Arctic Ocean</h3>
+        </div>
+        <div class="map-back">
+          Smallest and shallowest ocean, mostly covered by ice.
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Coral_Triangle.png" alt="Coral Triangle">
+          <h3>Coral Triangle</h3>
+        </div>
+        <div class="map-back">
+          Biodiversity hotspot with the richest marine life on Earth.
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Great_Barrier_Reef.png" alt="Great Barrier Reef">
+          <h3>Great Barrier Reef</h3>
+        </div>
+        <div class="map-back">
+          World’s largest reef system, visible from space.
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Mariana_Trench.png" alt="Deep Trenches">
+          <h3>Deep Trenches</h3>
+        </div>
+        <div class="map-back">
+          Mariana Trench and other trenches are the deepest points on Earth.
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="map-card">
+      <div class="map-inner">
+        <div class="map-front">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Ocean_currents.png" alt="Ocean Currents">
+          <h3>Ocean Currents</h3>
+        </div>
+        <div class="map-back">
+          Global conveyor belt circulates heat and nutrients across oceans.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="facts">
+    <h2>🌊 Fun Facts About Oceans</h2>
+    <ul>
+      <li>Oceans cover more than 70% of Earth’s surface.</li>
+      <li>The Pacific Ocean alone is larger than all the continents combined.</li>
+      <li>The Mariana Trench is deeper than Mount Everest is tall.</li>
+      <li>The ocean produces over half of the world’s oxygen.</li>
+      <li>Ocean currents act like a conveyor belt, moving heat around the globe.</li>
+      <li>The Great Barrier Reef is the largest living structure on Earth.</li>
+    </ul>
+  </section>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards = document.querySelectorAll('.map-card');
+
+    search.addEventListener('input', () => {
+      let value = search.value.toLowerCase();
+      cards.forEach(card => {
+        let title = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = title.includes(value) ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

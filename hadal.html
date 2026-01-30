@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ℌ𝔞𝔡𝔞𝔩 ℨ𝔬𝔫𝔢</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg-dark:#00070f;
+  --accent:#00f6ff;
+  --card:#0a111a;
+  --muted:#a0e5ff;
+  --radius:16px;
+}
+
+body{
+  margin:0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(to bottom, #00040a, #000010);
+  color: var(--muted);
+  overflow-x: hidden;
+}
+
+header{
+  text-align: center;
+  padding: 50px 20px 30px;
+}
+
+header h1{
+  font-size: 3rem;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+header p{
+  font-size: 1.2rem;
+  max-width: 720px;
+  margin: 0 auto;
+  color: rgba(160,229,255,0.9);
+  line-height: 1.6;
+}
+
+/* Depth bar */
+.depth-container{
+  position: fixed;
+  left: 20px;
+  top: 50px;
+  bottom: 50px;
+  width: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.depth-container span{
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.depth-container span:hover{
+  color: var(--accent);
+  transform: scale(1.2);
+}
+
+main{
+  margin-left: 120px;
+  padding: 20px 40px;
+}
+
+/* Grid for sections */
+section{
+  margin-bottom: 80px;
+}
+
+.stats-grid, .creatures-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* Hadal cards */
+.hadal-card{
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 25px;
+  color: var(--muted);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hadal-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,246,255,0.7);
+}
+
+.hadal-card .icon{
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+/* Number */
+.num{
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Tooltip / Fact */
+.hadal-card::after{
+  content: attr(data-fact);
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+.hadal-card:hover::after{
+  bottom: -10px;
+  opacity: 1;
+}
+
+/* Icon colors */
+.blue .icon{ color:#00c3ff; }
+.cyan .icon{ color:#00ffe5; }
+.green .icon{ color:#39ff14; }
+.purple .icon{ color:#c300ff; }
+.orange .icon{ color:#ff9800; }
+.red .icon{ color:#ff3864; }
+.yellow .icon{ color:#f9ff00; }
+
+/* Section headings */
+.center{text-align:center;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>HADAL ZONE</h1>
+  <p>The ocean’s final frontier — below 6000 meters, a dark, extreme world where pressure crushes, light fades, and life defies imagination.</p>
+</header>
+
+<div class="depth-container" id="depthBar"></div>
+
+<main>
+<!-- Stats Section -->
+<section>
+  <h2 class="center">Hadal Zone Stats</h2>
+  <div class="stats-grid">
+    <div class="hadal-card blue" data-fact="Pressure here can crush submarines!">
+      <div class="icon"><i class="fas fa-gauge-high"></i></div>
+      <div class="num" data-target="1100">0</div>
+      <div class="label">Pressure (MPa)</div>
+    </div>
+
+    <div class="hadal-card cyan" data-fact="Temperatures drop near freezing!">
+      <div class="icon"><i class="fas fa-temperature-low"></i></div>
+      <div class="num" data-target="2">0</div>
+      <div class="label">Temperature (°C)</div>
+    </div>
+
+    <div class="hadal-card green" data-fact="Oxygen levels are extremely low!">
+      <div class="icon"><i class="fas fa-wind"></i></div>
+      <div class="num" data-target="1">0</div>
+      <div class="label">Oxygen (%)</div>
+    </div>
+
+    <div class="hadal-card purple" data-fact="Few organisms survive the darkness!">
+      <div class="icon"><i class="fas fa-fish"></i></div>
+      <div class="num" data-target="1000">0</div>
+      <div class="label">Known Species</div>
+    </div>
+
+    <div class="hadal-card orange" data-fact="Exploration is almost impossible!">
+      <div class="icon"><i class="fas fa-submarine"></i></div>
+      <div class="num" data-target="0.5">0</div>
+      <div class="label">Explored (%)</div>
+    </div>
+  </div>
+</section>
+
+<!-- Creatures Section -->
+<section>
+  <h2 class="center">Hadal Creatures</h2>
+  <div class="creatures-grid">
+    <div class="hadal-card red" data-fact="Glowing to attract prey!">
+      <div class="icon"><i class="fas fa-fish"></i></div>
+      <h3>Snaggletooth Fish</h3>
+      <p>Has bioluminescent patches and sharp teeth to catch scarce prey in total darkness.</p>
+    </div>
+    <div class="hadal-card yellow" data-fact="Found near hydrothermal vents!">
+      <div class="icon"><i class="fas fa-spider"></i></div>
+      <h3>Hadal Crustaceans</h3>
+      <p>Scavenge near vents, adapted to crushing pressure with armored bodies and glowing antennae.</p>
+    </div>
+    <div class="hadal-card purple" data-fact="Creeps silently in dark waters!">
+      <div class="icon"><i class="fas fa-ghost"></i></div>
+      <h3>Ghostly Squid</h3>
+      <p>Rare squid species with translucent body and long tentacles, drifting silently to ambush prey.</p>
+    </div>
+    <div class="hadal-card cyan" data-fact="Feeds slowly, survives extreme pressure!">
+      <div class="icon"><i class="fas fa-fish"></i></div>
+      <h3>Hadal Snailfish</h3>
+      <p>One of the deepest-living vertebrates, adapted to survive near the ocean floor at crushing depths.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Mysteries Section -->
+<section>
+  <h2 class="center">Mysteries of Hadal</h2>
+  <p class="center">Scientists are discovering new species, strange behaviors, and hydrothermal ecosystems. The Hadal Zone remains the most unexplored part of our planet, hiding secrets that could redefine life as we know it. Only a few submersibles and deep-sea robots have dared to explore these crushing depths.</p>
+</section>
+</main>
+
+<footer class="center" style="padding:40px 20px; color:#777;">&copy; 2025 Ocean Science — Hadal Zone</footer>
+
+<script>
+// Count-up effect
+const counters = document.querySelectorAll('.num');
+const speed = 200; 
+counters.forEach(counter=>{
+  const updateCount = ()=>{
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const increment = Math.ceil(target / speed);
+    if(count < target){
+      counter.innerText = count + increment;
+      setTimeout(updateCount,20);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  updateCount();
+});
+
+// Depth bar
+const depthBar = document.getElementById('depthBar');
+const minDepth = 6000;
+const maxDepth = 11000;
+const step = 500;
+const depths = [];
+for(let d=minDepth; d<=maxDepth; d+=step){
+  const span = document.createElement('span');
+  span.textContent = d + ' m';
+  depthBar.appendChild(span);
+  depths.push(span);
+}
+
+window.addEventListener('scroll', ()=>{
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const ratio = scrollTop / docHeight;
+  const index = Math.floor(ratio * depths.length);
+  depths.forEach((span,i)=>{
+    if(i<=index) span.style.color = 'var(--accent)';
+    else span.style.color = 'var(--muted)';
+  });
+});
+</script>
+
+</body>
+</html>

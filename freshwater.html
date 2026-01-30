@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>𝔉𝔯𝔢𝔰𝔥𝔴𝔞𝔱𝔢𝔯 𝔄𝔫𝔦𝔪𝔞𝔩𝔰 — 𝔈𝔫𝔠𝔶𝔠𝔩𝔬𝔭𝔢𝔡𝔦𝔞</title>
+  <style>
+    
+    :root{
+      --ocean-1:#3d699e;
+      --ocean-2:#0ca0b6;
+      --accent:#4a5151;
+      --card-bg:#ffffff;
+      --muted:#006064;
+      --glass: rgba(255,255,255,0.6);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(circle at 10% 10%, var(--ocean-1), var(--ocean-2));
+      color:var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    header{
+      padding:28px 18px 10px;
+      text-align:center;
+      backdrop-filter: blur(6px);
+    }
+    h1{
+      margin:0;
+      font-size:2.1rem;
+      letter-spacing:0.6px;
+      color:var(--accent);
+    }
+    p.lead{
+      margin:8px 0 0;
+      color:#004d4f;
+      opacity:0.9;
+    }
+
+    .toolbar{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      align-items:center;
+      padding:18px;
+      width:100%;
+    }
+    .search{
+      display:flex;
+      gap:8px;
+      width:min(980px,92%);
+      background:var(--glass);
+      padding:10px 12px;
+      border-radius:999px;
+      align-items:center;
+      border:1px solid rgba(0,122,130,0.12);
+    }
+    .search input{
+      border:0;
+      outline:none;
+      background:transparent;
+      flex:1;
+      font-size:1rem;
+      padding:8px 6px;
+      color:var(--muted);
+    }
+    .search .count{
+      font-size:0.9rem;
+      color:#004d4f;
+      padding:6px 10px;
+      background:rgba(255,255,255,0.8);
+      border-radius:999px;
+    }
+    .clear-btn{
+      border:0;
+      background:transparent;
+      cursor:pointer;
+      padding:6px;
+      color:var(--accent);
+      font-weight:600;
+    }
+
+    .grid{
+      padding:18px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:18px;
+      max-width:1200px;
+      margin:12px auto 48px;
+      opacity:0;
+      animation: fadeInGrid 1s forwards;
+    }
+
+    @keyframes fadeInGrid {
+      to { opacity:1; }
+    }
+
+    /* flip card */
+    .card{perspective:1100px; opacity:0; transform: translateY(20px);}
+    .card-inner{
+      position:relative;
+      width:100%;
+      height:320px;
+      transition: transform 0.7s cubic-bezier(.2,.9,.3,1);
+      transform-style:preserve-3d;
+      border-radius:var(--radius);
+    }
+    .card:hover .card-inner{transform:rotateY(180deg)}
+
+    .card-face{
+      position:absolute;
+      inset:0;
+      border-radius:var(--radius);
+      backface-visibility:hidden;
+      box-shadow:0 8px 18px rgba(3,60,60,0.08);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      justify-content:flex-start;
+    }
+    .card-front{background:linear-gradient(180deg, rgba(255,255,255,0.9), #f6ffff)}
+    .card-front .media{height:68%; background:#cfeff1; display:block}
+    .card-front img{width:100%; height:100%; object-fit:cover; display:block}
+    .card-front .title{padding:12px 14px; font-weight:700; font-size:1.05rem; color:var(--accent)}
+    .card-front .subtitle{padding:0 14px 12px; font-size:0.9rem; color:#055253; opacity:0.9}
+
+    .card-back{transform:rotateY(180deg); background:linear-gradient(180deg,#e7fbfb,#ddf7f7); padding:14px; color:#014445}
+    .card-back .content{overflow:auto}
+    .card-back h3{margin:0 0 8px; color:var(--accent)}
+    .card-back p{margin:0 0 10px; font-size:0.95rem; line-height:1.35}
+    .card-back .meta{font-size:0.85rem; color:#0b5756; opacity:0.85}
+
+    footer{
+      max-width:1100px;
+      margin:0 auto 40px;
+      padding:18px;
+    }
+    .facts{
+      background:linear-gradient(180deg,#08eae2,#d9fbfa);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(1,70,70,0.06);
+    }
+    .facts h2{margin:0 0 12px; color:var(--accent)}
+    .facts ul{margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .facts li{
+      list-style:none;
+      background:#00bcf5;
+      padding:12px;
+      border-radius:10px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.04);
+      opacity:0;
+      transform: translateY(10px);
+      animation: fadeInLine 0.6s forwards;
+    }
+
+    @keyframes fadeInLine{
+      to { opacity:1; transform: translateY(0);}
+    }
+
+    /* responsive tweaks */
+    @media (max-width:640px){
+      .card-front .title{font-size:1rem}
+      .card-inner{height:300px}
+      .facts ul{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>𐌅𐌓𐌄𐌔𐋅Ꮤ𐌀𐌕𐌄𐌓 𐌀𐌍𐌉𐌌𐌀𐌋𐌔</h1>
+    <p class="lead">𝔄 𝔠𝔬𝔪𝔭𝔞𝔠𝔱 𝔢𝔫𝔠𝔶𝔠𝔩𝔬𝔭𝔢𝔡𝔦𝔞 𝔰𝔢𝔠𝔱𝔦𝔬𝔫 — 𝔦𝔫𝔱𝔢𝔯𝔞𝔠𝔱𝔦𝔳𝔢 𝔣𝔩𝔦𝔭-𝔠𝔞𝔯𝔡𝔰, 𝔰𝔢𝔞𝔯𝔠𝔥, 𝔞𝔫𝔡 𝔣𝔞𝔠𝔱𝔰 𝔞𝔟𝔬𝔲𝔱 𝔣𝔯𝔢𝔰𝔥𝔴𝔞𝔱𝔢𝔯 𝔩𝔦𝔣𝔢.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="#007a85" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#007a85" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <input id="search" placeholder="Search animals (name, trait) — e.g. 'sturgeon' or 'filter feeder'" aria-label="Search animals">
+      <div class="count" id="count">25</div>
+      <button class="clear-btn" id="clear">Clear</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="grid" id="animalGrid" aria-live="polite">
+      <!-- Cards (same as before, unchanged) -->
+      <!-- ... copy all your card HTML from your original file here ... -->
+        <section class="grid" id="animalGrid" aria-live="polite">
+      <!-- 25 cards -->
+
+      
+
+      <div class="card" data-name="Amazon River Dolphin" data-tags="mammal,river,neotropical">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://nplimages.infradoxxs.com/cache/pcache2/01181924.jpg" alt="Amazon River Dolphin"></div>
+            <div class="title">𐌀𐌌𐌀ⱿꝊ𐌍 𐌓𐌉ᕓ𐌄𐌓 𐌃Ꝋ𐌋𐌐𐋅𐌉𐌍 (Boto)</div>
+            <div class="subtitle">𐌅𐌓𐌄𐌔𐋅Ꮤ𐌀𐌕𐌄𐌓 𐌃Ꝋ𐌋𐌐𐋅𐌉𐌍 𐌅𐌓Ꝋ𐌌 𐌕𐋅𐌄 𐌀𐌌𐌀ⱿꝊ𐌍 𐌁𐌀𐌔𐌉𐌍</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content">
+              <h3>𐌀𐌌𐌀ⱿꝊ𐌍 𐌓𐌉ᕓ𐌄𐌓 𐌃Ꝋ𐌋𐌐𐋅𐌉𐌍</h3>
+              <p>𝔄𝔩𝔰𝔬 𝔠𝔞𝔩𝔩𝔢𝔡 𝔱𝔥𝔢 𝔟𝔬𝔱𝔬, 𝔱𝔥𝔦𝔰 𝔣𝔯𝔢𝔰𝔥𝔴𝔞𝔱𝔢𝔯 𝔡𝔬𝔩𝔭𝔥𝔦𝔫 𝔦𝔫𝔥𝔞𝔟𝔦𝔱𝔰 𝔯𝔦𝔳𝔢𝔯𝔰 𝔞𝔫𝔡 𝔣𝔩𝔬𝔬𝔡𝔭𝔩𝔞𝔦𝔫𝔰 𝔬𝔣 𝔱𝔥𝔢 𝔄𝔪𝔞𝔷𝔬𝔫. 𝔑𝔬𝔱𝔞𝔟𝔩𝔢 𝔣𝔬𝔯 𝔦𝔱𝔰 𝔭𝔦𝔫𝔨𝔦𝔰𝔥 𝔥𝔲𝔢 𝔞𝔫𝔡 𝔣𝔩𝔢𝔵𝔦𝔟𝔩𝔢 𝔫𝔢𝔠𝔨 𝔱𝔥𝔞𝔱 𝔥𝔢𝔩𝔭𝔰 𝔦𝔱 𝔥𝔲𝔫𝔱 𝔦𝔫 𝔣𝔩𝔬𝔬𝔡𝔢𝔡 𝔣𝔬𝔯𝔢𝔰𝔱𝔰.</p>
+              <div class="meta">𐌃𐌉𐌄𐌕: 𐌅𐌉𐌔𐋅, 𐌂𐌓𐌵𐌔𐌕𐌀𐌂𐌄𐌀𐌍𐌔 • 𐌔𐌕𐌀𐌕𐌵𐌔: ᕓ𐌵𐌋𐌍𐌄𐌓𐌀𐌁𐌋𐌄</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-name="Piranha" data-tags="fish,teeth,neotropical">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://cdn.create.vista.com/api/media/small/727768852/stock-photo-school-predatory-red-piranhas-freshwater-aquarium" alt="Piranha"></div>
+            <div class="title">𝔓𝔦𝔯𝔞𝔫𝔥𝔞</div>
+            <div class="subtitle">Sharp-toothed freshwater fish from South America</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content">
+              <h3>𝔓𝔦𝔯𝔞𝔫𝔥𝔞</h3>
+              <p>Piranha are known for their strong jaws and teeth . whilemovie myths exaggerate their danger, then are effective opportunistic feeders in river system.</p>
+              <div class="meta">𐌃𐌉𐌄𐌕: Ꝋ𐌌𐌍𐌉ᕓꝊ𐌓Ꝋ𐌵𐌔/𐌂𐌀𐌓𐌍𐌉ᕓꝊ𐌓Ꝋ𐌵𐌔 • 𐌔𐌉Ɀ𐌄: 𐌔𐌌𐌀𐌋𐌋 𐌕Ꝋ 𐌌𐌄𐌃𐌉𐌵𐌌</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-name="Arapaima" data-tags="fish,giant,neotropical">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://nationalzoo.si.edu/sites/default/files/2024-09/20170609-113RP.jpg" alt="Arapaima"></div>
+            <div class="title">𐌀𐌓𐌀𐌐𐌀𐌉𐌌𐌀</div>
+            <div class="subtitle">One of the largest freshwater fish</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content">
+              <h3>𐌀𐌓𐌀𐌐𐌀𐌉𐌌𐌀</h3>
+              <p>Native to the Amazon, arapaima can grow several meters long and breathe air using a primitive lung-like organ — allowing survival in low‑oxygen waters.</p>
+              <div class="meta">Diet: fish • Size: up to 3 m+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-name="Electric Eel" data-tags="fish,electric,neotropical">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://as1.ftcdn.net/v2/jpg/17/01/73/56/1000_F_1701735621_LTHyM9pYptVUh62qSbZgZNCHrqLRJZ5x.jpg" alt="Electric Eel"></div>
+            <div class="title">𐌄𐌋𐌄𐌂𐌕𐌓𐌉𐌂 𐌄𐌄𐌋</div>
+            <div class="subtitle">Produces strong electric shocks</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content">
+              <h3>𐌄𐌋𐌄𐌂𐌕𐌓𐌉𐌂 𐌄𐌄𐌋</h3>
+              <p>Not a true eel, but a knifefish that can produce high voltage bursts to stun prey and deter predators.</p>
+              <div class="meta">Voltage: up to ~600V • Diet: fish, mammals</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-name="A freshwater Turtle (Red-eared Slider)" data-tags="reptile,turtle,pond">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://upload.wikimedia.org/wikipedia/commons/9/96/RedEaredSlider05.jpg" alt="Red-eared Slider"></div>
+            <div class="title">𐌓𐌄𐌃-𐌄𐌀𐌓𐌄𐌃 𐌔𐌋𐌉𐌃𐌄𐌓</div>
+            <div class="subtitle">Popular freshwater turtle</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content">
+              <h3>𐌓𐌄𐌃-𐌄𐌀𐌓𐌄𐌃 𐌔𐌋𐌉𐌃𐌄𐌓</h3>
+              <p>A common pond turtle that basks on logs and rocks. Juveniles are more carnivorous while adults eat a lot of plant matter.</p>
+              <div class="meta">Longevity: 20+ years in wild • Diet: omnivorous</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-name="Freshwater Stingray" data-tags="fish,ray,neotropical">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Himantura_polylepis.jpg/500px-Himantura_polylepis.jpg" alt="Freshwater Stingray"></div>
+            <div class="title">𝔉𝔯𝔢𝔰𝔥𝔴𝔞𝔱𝔢𝔯 𝔖𝔱𝔦𝔫𝔤𝔯𝔞𝔶</div>
+            <div class="subtitle">Bottom-dwelling rays in South American rivers</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content">
+              <h3>𝔉𝔯𝔢𝔰𝔥𝔴𝔞𝔱𝔢𝔯 𝔖𝔱𝔦𝔫𝔤𝔯𝔞𝔶</h3>
+              <p>Many stingray species live in rivers; they often bury in sand and use electroreception to find prey. Some are brightly patterned.</p>
+              <div class="meta">Diet: invertebrates, fish • Behavior: nocturnal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-name="Catfish (Channel Catfish)" data-tags="fish,catfish,benthic">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://as1.ftcdn.net/jpg/16/51/00/50/1000_F_1651005022_eBI7F0yh9yVX669JSv0juYdQJmePQxzF.webp" alt="Channel Catfish"></div>
+            <div class="title">ℭ𝔥𝔞𝔫𝔫𝔢𝔩 ℭ𝔞𝔱𝔣𝔦𝔰𝔥</div>
+            <div class="subtitle">Widespread freshwater catfish</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content">
+              <h3>ℭ𝔥𝔞𝔫𝔫𝔢𝔩 ℭ𝔞𝔱𝔣𝔦𝔰𝔥</h3>
+              <p>A popular sportfish in North America. They have sensory barbels that help locate food in murky water.</p>
+              <div class="meta">Diet: omnivorous • Habitat: rivers, lakes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-name="Arowana" data-tags="fish,surface,neotropical,asian">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="media"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Gold_Arowana035.JPG" alt="Arowana"></div>
+            <div class="title">𝔄𝔯𝔬𝔴𝔞𝔫𝔞</div>
+            <div class="subtitle">Surface-dwelling ancient fish</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="content">
+              <h3>𝔄𝔯𝔬𝔴𝔞𝔫𝔞</h3>
+              <p>Known for jumping ability to catch insects and birds. Valued in aquarium trade; several species are threatened by habitat loss.</p>
+              <div class="meta">Diet: surface prey • Size: medium/large</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+  <script>
+    // --- Search + filtering logic ---
+    const searchInput = document.getElementById('search');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const countEl = document.getElementById('count');
+    const clearBtn = document.getElementById('clear');
+
+    function updateCount(visible){
+      countEl.textContent = visible;
+    }
+
+    function normalize(str){
+      return (str||'').toString().toLowerCase().trim();
+    }
+
+    function filterCards(query){
+      const q = normalize(query);
+      let shown = 0;
+      cards.forEach(card=>{
+        const name = normalize(card.dataset.name);
+        const tags = normalize(card.dataset.tags);
+        const frontText = normalize(card.querySelector('.subtitle')?.textContent || '');
+        const backText = normalize(card.querySelector('.card-back')?.textContent || '');
+        const hay = name + ' ' + tags + ' ' + frontText + ' ' + backText;
+        if(!q || hay.includes(q)){
+          card.style.display = 'block';
+          shown++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      updateCount(shown);
+    }
+
+    searchInput.addEventListener('input', (e)=>{
+      filterCards(e.target.value);
+    });
+
+    clearBtn.addEventListener('click', ()=>{
+      searchInput.value = '';
+      filterCards('');
+      searchInput.focus();
+    });
+
+    // init
+    filterCards('');
+
+    // accessibility: flip on Enter when focused
+    document.querySelectorAll('.card').forEach(card=>{
+      card.setAttribute('tabindex','0');
+      card.addEventListener('keypress', (ev)=>{
+        if(ev.key === 'Enter' || ev.key === ' '){
+          const inner = card.querySelector('.card-inner');
+          if(inner.style.transform) inner.style.transform = '';
+          else inner.style.transform = 'rotateY(180deg)';
+          ev.preventDefault();
+        }
+      });
+    });
+
+    // --- Animate facts line by line ---
+    const facts = document.querySelectorAll('#factsList li');
+    facts.forEach((fact, i)=>{
+      fact.style.animationDelay = `${i * 0.25}s`;
+    });
+
+    // --- Animate cards in sequence ---
+    cards.forEach((card, i)=>{
+      card.style.animation = `fadeInCard 0.6s forwards`;
+      card.style.animationDelay = `${i*0.1}s`;
+    });
+
+    // keyframes for card fade-in
+    const styleSheet = document.createElement("style");
+    styleSheet.innerHTML = `
+      @keyframes fadeInCard {
+        to { opacity:1; transform: translateY(0);}
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+  </script>
+</body>
+</html>

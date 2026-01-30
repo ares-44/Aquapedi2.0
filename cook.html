@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FINMART </title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f7fb;
+    overflow-x: hidden;
+  }
+
+  header {
+    background: white;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e1e7ee;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  #logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #logo span {
+    font-size: 30px;
+  }
+
+  #searchBar {
+    width: 420px;
+    padding: 13px 16px;
+    border: 1px solid #d2d8e2;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+
+  .main {
+    display: flex;
+  }
+
+  .grid {
+    width: calc(100% - 360px);
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  }
+
+  .card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    background: linear-gradient(135deg,#e9eef7,#f8fafc);
+  }
+
+  .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #1e3a8a;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+
+  .priceTag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #2563eb;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .desc {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 4px;
+  }
+
+  .highlight {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 8px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #111827;
+  }
+
+  .addBtn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 12px;
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  #cart {
+    width: 360px;
+    background: white;
+    border-left: 1px solid #e1e7ee;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    padding: 22px;
+  }
+
+  #cart h2 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    color: #1e3a8a;
+  }
+
+  #cartItems {
+    max-height: calc(100vh - 260px);
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+
+  .cart-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e5e7eb;
+  }
+
+  .cart-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .qtyBtn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    cursor: pointer;
+  }
+
+  .removeBtn {
+    border: none;
+    background: transparent;
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  .line-amount {
+    font-size: 14px;
+    color: #374151;
+  }
+
+  .totals {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 15px;
+  }
+
+  .totals div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+
+  .grand {
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .placeOrderBtn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 12px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+
+  .modal {
+    width: 520px;
+    max-width: 92vw;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    padding: 18px;
+  }
+
+  .modal h3 {
+    margin: 0 0 10px 0;
+    color: #1e3a8a;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .form-grid input,
+  .form-grid textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .modal-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .btn-secondary {
+    background: #f3f4f6;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .order-summary {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div id="logo"><span>⚓</span> FINMART | <a href="sharko.html" target="_blank">Sharko AI Help</a></div>
+  <input id="searchBar" placeholder="Search fish..." onkeyup="filterFish()" />
+</header>
+
+<div class="main">
+  <div class="grid" id="fishGrid"></div>
+
+  <div id="cart">
+    <h2>Your Cart</h2>
+    <div id="cartItems">Your cart is empty.</div>
+
+    <div class="totals" id="totals" style="display:none;">
+      <div><span>Subtotal</span><span id="subtotal">₹0</span></div>
+      <div><span>Tax (5%)</span><span id="tax">₹0</span></div>
+      <div class="grand"><span>Total</span><span id="grandTotal">₹0</span></div>
+      <button class="placeOrderBtn" onclick="openOrderModal()">Place Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order Modal -->
+<div class="modal-backdrop" id="orderBackdrop">
+  <div class="modal">
+    <h3>Place Your Order</h3>
+    <div class="order-summary" id="orderSummary"></div>
+
+    <div class="form-grid">
+      <input id="custName" placeholder="Full Name" />
+      <input id="custPhone" placeholder="Phone (10 digits)" />
+      <textarea id="custAddress" rows="3" placeholder="Delivery Address"></textarea>
+      <input id="custCity" placeholder="City" />
+      <input id="custPincode" placeholder="Pincode" />
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeOrderModal()">Cancel</button>
+      <button class="btn-primary" onclick="confirmOrder()">Confirm Order</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const fishList = [
+  {state:"West Bengal", name:"Rohu", desc:"Freshwater delicacy.", price:250, img:"rohu.jpg", highlight:"Protein: 17g/100g, Omega-3: Moderate"},
+  {state:"West Bengal", name:"Hilsa", desc:"King of Fish.", price:1200, img:"hilsa.jpg", highlight:"Protein: 21g/100g, Omega-3: High"},
+  {state:"Andhra Pradesh", name:"Katla", desc:"Popular freshwater fish.", price:230, img:"katla.jpg", highlight:"Protein: 18g/100g, Rich in calcium"},
+  {state:"Maharashtra", name:"Pomfret", desc:"Soft white meat.", price:650, img:"pomfret.jpg", highlight:"Protein: 20g/100g, Low fat"},
+  {state:"Kerala", name:"Seer Fish", desc:"Premium sea fish.", price:900, img:"seerfish.jpg", highlight:"Protein: 22g/100g, High Omega-3"},
+  {state:"Goa", name:"Mackerel", desc:"Classic Goan favourite.", price:220, img:"mackerel.jpg", highlight:"Protein: 19g/100g, Rich in Vitamin D"},
+  {state:"Gujarat", name:"Indian Salmon", desc:"Freshwater salmon.", price:700, img:"indiansalmon.jpg", highlight:"Protein: 20g/100g, High Omega-3"},
+  {state:"Tamil Nadu", name:"Crucian Carp", desc:"Soft freshwater fish.", price:180, img:"cruciancarp.jpg", highlight:"Protein: 16g/100g, Low fat"},
+  {state:"Orissa", name:"Pangasius", desc:"White fleshed fish.", price:210, img:"pangasius.jpg", highlight:"Protein: 17g/100g, Mild flavor"},
+  {state:"Kerala", name:"Ribbon Fish", desc:"Long sea fish.", price:450, img:"ribbionfish.jpg", highlight:"Protein: 18g/100g, Low fat"},
+  {state:"West Bengal", name:"Tilapia", desc:"Fast-growing fish.", price:200, img:"tilapia.jpg", highlight:"Protein: 19g/100g, Low calories"},
+  {state:"Andhra Pradesh", name:"Indian Salmon Trout", desc:"Premium taste.", price:800, img:"trout.jpg", highlight:"Protein: 21g/100g, Rich in Omega-3"}
+];
+
+let cart = [];
+const TAX_RATE = 0.05;
+
+function loadFish() {
+  fishGrid.innerHTML = "";
+  fishList.forEach(f => {
+    fishGrid.innerHTML += `
+      <div class='card'>
+        <div style="position:relative;">
+          <span class='badge'>${f.state}</span>
+          <span class='priceTag'>₹${f.price}/kg</span>
+          <img src="${f.img}" alt="${f.name}">
+        </div>
+        <div class='card-body'>
+          <div class='name'>${f.name}</div>
+          <div class='desc'>${f.desc}</div>
+          <div class='highlight'>${f.highlight}</div>
+          <button class='addBtn' onclick="addToCart('${f.name}', ${f.price})">Add</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function addToCart(name, price) {
+  const existing = cart.find(c => c.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({name, price, qty: 1});
+  }
+  renderCart();
+}
+
+function updateQty(name, delta) {
+  const item = cart.find(c => c.name === name);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(c => c.name !== name);
+  }
+  renderCart();
+}
+
+function removeItem(name) {
+  cart = cart.filter(c => c.name !== name);
+  renderCart();
+}
+
+function formatINR(n) {
+  return "₹" + n.toLocaleString('en-IN');
+}
+
+function renderCart() {
+  if (cart.length === 0) {
+    cartItems.innerHTML = "Your cart is empty.";
+    totals.style.display = "none";
+    return;
+  }
+
+  cartItems.innerHTML = cart.map(c => `
+    <div class="cart-row">
+      <div>
+        <div class="cart-title">${c.name}</div>
+        <div class="line-amount">${formatINR(c.price)} × ${c.qty} = <strong>${formatINR(c.price * c.qty)}</strong></div>
+      </div>
+      <div class="cart-controls">
+        <button class="qtyBtn" onclick="updateQty('${c.name}', -1)">−</button>
+        <button class="qtyBtn" onclick="updateQty('${c.name}', 1)">+</button>
+        <button class="removeBtn" onclick="removeItem('${c.name}')">Remove</button>
+      </div>
+    </div>
+  `).join("");
+
+  const subtotalAmt = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+  const taxAmt = Math.round(subtotalAmt * TAX_RATE);
+  const grandAmt = subtotalAmt + taxAmt;
+
+  subtotal.textContent = formatINR(subtotalAmt);
+  tax.textContent = formatINR(taxAmt);
+  grandTotal.textContent = formatINR(grandAmt);
+
+  totals.style.display = "block";
+}
+
+function filterFish() {
+  const q = searchBar.value.toLowerCase();
+  const filtered = fishList.filter(f => 
+    f.name.toLowerCase().includes(q) ||
+    f.state.toLowerCase().includes(q)
+  );
+
+  fishGrid.innerHTML = "";
+  filtered.forEach(f => {
+    fishGrid.innerHTML += `
+      <div class='card'>
+        <div style="position:relative;">
+          <span class='badge'>${f.state}</span>
+          <span class='priceTag'>₹${f.price}/kg</span>
+          <img src="${f.img}" alt="${f.name}">
+        </div>
+        <div class='card-body'>
+          <div class='name'>${f.name}</div>
+          <div class='desc'>${f.desc}</div>
+          <div class='highlight'>${f.highlight}</div>
+          <button class='addBtn' onclick="addToCart('${f.name}', ${f.price})">Add</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function openOrderModal() {
+  const subtotalAmt = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+  const taxAmt = Math.round(subtotalAmt * TAX_RATE);
+  const totalAmt = subtotalAmt + taxAmt;
+
+  const lines = cart.map(c =>
+    `${c.name} × ${c.qty} — ${formatINR(c.price * c.qty)}`
+  ).join("<br>");
+
+  orderSummary.innerHTML = `
+    <strong>Items:</strong><br>${lines}<br><br>
+    <strong>Subtotal:</strong> ${formatINR(subtotalAmt)}<br>
+    <strong>Tax:</strong> ${formatINR(taxAmt)}<br>
+    <strong>Total:</strong> ${formatINR(totalAmt)}
+  `;
+
+  orderBackdrop.style.display = "flex";
+}
+
+function closeOrderModal() {
+  orderBackdrop.style.display = "none";
+}
+
+function confirmOrder() {
+  const name = custName.value.trim();
+  const phone = custPhone.value.trim();
+  const address = custAddress.value.trim();
+  const city = custCity.value.trim();
+  const pincode = custPincode.value.trim();
+
+  if (!name || !/^\d{10}$/.test(phone) || !address || !city || !/^\d{6}$/.test(pincode)) {
+    alert("Please fill details correctly!");
+    return;
+  }
+
+  alert("Order placed successfully!");
+
+  cart = [];
+  renderCart();
+  closeOrderModal();
+}
+
+loadFish();
+</script>
+
+</body>
+</html>

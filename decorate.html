@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aquapedia — Decor Shop (Simple)</title>
+  <style>
+    :root{
+      --bg:#f3fbff; --card:#ffffff; --muted:#6b7280; --accent:#0ea5a4; --accent-2:#0369a1;
+      --shadow: 0 6px 18px rgba(5,10,20,0.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, Arial, sans-serif; background:var(--bg); color:#0f172a;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 24px; background:linear-gradient(90deg,#dff8f7, #e6f3ff);
+      border-bottom:1px solid rgba(2,6,23,0.04);
+    }
+    header h1{margin:0; font-size:18px; letter-spacing:0.2px}
+    header .right{display:flex; gap:12px; align-items:center}
+
+    .container{display:grid; grid-template-columns:260px 1fr 320px; gap:18px; padding:18px; max-width:1300px; margin:18px auto;}
+    @media (max-width:1100px){ .container{grid-template-columns:1fr; padding:12px} .right-col{order:3} }
+
+    /* left sidebar */
+    .sidebar{
+      background:var(--card); border-radius:12px; padding:14px; box-shadow:var(--shadow);
+      height:fit-content;
+    }
+    .search{display:flex; gap:8px; margin-bottom:12px}
+    .search input{flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef6}
+    .cat-list{display:flex;flex-direction:column; gap:8px}
+    .cat{padding:8px 10px;border-radius:8px;cursor:pointer;background:transparent;border:1px solid rgba(2,6,23,0.03);font-weight:600;color:#0f172a}
+    .cat.active{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white}
+
+    /* middle products */
+    .products{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:12px; }
+    .card{ background:var(--card); padding:12px; border-radius:12px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; }
+    .thumb{ height:120px; border-radius:8px; background:#e6f3ff; display:flex;align-items:center;justify-content:center; overflow:hidden; }
+    .thumb img{ max-width:100%; max-height:100%; display:block;}
+    .meta{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .meta .title{ font-weight:700; font-size:14px }
+    .meta .price{ color:var(--accent-2); font-weight:800 }
+    .desc{ color:var(--muted); font-size:13px; min-height:36px }
+    .card .actions{ display:flex; gap:8px; margin-top:auto }
+    button.btn{ padding:8px 10px; border-radius:8px; border:none; cursor:pointer; font-weight:700 }
+    .btn.primary{ background:var(--accent); color:white }
+    .btn.ghost{ background:transparent; border:1px solid rgba(2,6,23,0.06) }
+
+    /* right column (cart & details) */
+    .panel{ background:var(--card); border-radius:12px; padding:12px; box-shadow:var(--shadow); height:fit-content; }
+    .cart-item{ display:flex; gap:10px; align-items:center; padding:8px 6px; border-radius:8px; border:1px solid rgba(2,6,23,0.03); margin-bottom:8px }
+    .cart-item img{ width:56px; height:44px; object-fit:cover; border-radius:6px; }
+    .cart-item .name{ font-weight:700; font-size:13px }
+    .cart-item .qty{ font-size:13px; color:var(--muted) }
+    .total{ display:flex; justify-content:space-between; font-weight:800; margin-top:8px; font-size:16px }
+
+    footer{ text-align:center; color:var(--muted); margin-top:18px; font-size:13px }
+
+    /* small helpers */
+    .badge{ background:var(--accent); color:white; padding:6px 8px; border-radius:999px; font-weight:800 }
+    .empty{ color:var(--muted); padding:18px; text-align:center }
+
+    /* simple modal */
+    .modal-backdrop{ position:fixed; inset:0; background:rgba(4,8,15,0.5); display:none; align-items:center; justify-content:center; z-index:40 }
+    .modal{ background:white; width:420px; border-radius:12px; padding:16px; box-shadow:0 10px 40px rgba(2,6,23,0.4) }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aquapedia — Decor Shop</h1>
+    <div class="right">
+      <div style="color:var(--muted);font-size:14px">Welcome, chief master</div>
+      <div id="cartCount" class="badge">0</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- LEFT: Filters -->
+    <div class="sidebar">
+      <div style="font-weight:800;margin-bottom:8px">Search & Filter</div>
+      <div class="search">
+        <input id="search" placeholder="Search items..." oninput="renderProducts()" />
+        <select id="sort" onchange="renderProducts()">
+          <option value="popular">Sort: Popular</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+        </select>
+      </div>
+
+      <div style="font-weight:700;margin-top:10px;margin-bottom:6px">Categories</div>
+      <div class="cat-list" id="categories"></div>
+
+      <div style="margin-top:14px;font-weight:700">Quick actions</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn primary" onclick="showCart()">View Cart</button>
+        <button class="btn ghost" onclick="clearCart()">Clear Cart</button>
+      </div>
+    </div>
+
+    <!-- MIDDLE: Products -->
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-size:18px;font-weight:800">Products</div>
+        <div style="color:var(--muted)">Tap item → Add to cart</div>
+      </div>
+
+      <div id="productGrid" class="products"></div>
+
+      <footer>Prototype shop • Images are placeholders</footer>
+    </div>
+
+    <!-- RIGHT: Cart & Details -->
+    <div class="panel right-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-weight:800">Cart</div>
+        <div style="color:var(--muted);font-size:13px" id="cartItemsCount">0 items</div>
+      </div>
+      <div id="cartList"></div>
+      <div id="cartEmpty" class="empty">Your cart is empty — add items from the left.</div>
+      <div id="cartTotals" style="display:none">
+        <div class="total"><div>Subtotal</div><div id="subtotal">₹0</div></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn primary" onclick="checkout()">Checkout</button>
+          <button class="btn ghost" onclick="showCart()">Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- simple modal for cart details / checkout -->
+  <div id="modal" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="font-weight:800">Cart Details</div>
+        <button class="btn ghost" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+<script>
+/* ----------------------------------------------------------------------------
+   Simple product catalog data (images are placeholders hosted publicly)
+   Prices are in INR (₹) for prototype. You can change currency easily.
+-----------------------------------------------------------------------------*/
+const PRODUCTS = [
+  // Fish (Small community)
+  { id: 'guppy', category:'Fish', name:'Guppy (Pack of 3)', price:120, desc:'Small colourful community fish. Hardy & easy to keep.', img:'guppy.jpg' },
+  { id: 'neon', category:'Fish', name:'Neon Tetra (Pack of 6)', price:220, desc:'Schooling fish — bright neon stripe.', img:'neon.jpg' },
+  { id: 'betta', category:'Fish', name:'Betta (Single)', price:350, desc:'Solo-pet. Colorful and territorial. Best for small tanks.', img:'betta.jpg' },
+
+  // Plants
+  { id: 'anubias', category:'Plants', name:'Anubias (Potted)', price:180, desc:'Low-light plant. Hardy — attaches to wood/rock.', img:'anubias.jpg' },
+  { id: 'javafern', category:'Plants', name:'Java Fern (Potted)', price:160, desc:'Great for beginners; low maintenance.', img:'javafern' },
+  { id: 'moss', category:'Plants', name:'Java Moss (Small Mat)', price:120, desc:'Carpet or decor moss. Great for shrimp tanks.', img:'moss.jpg' },
+
+  // Hardscape - Rocks & Wood
+  { id: 'driftwood', category:'Hardscape', name:'Driftwood (Medium)', price:480, desc:'Natural wood for aquascape.', img:'driftwood.jpg' },
+  { id: 'dragonstone', category:'Hardscape', name:'Dragon Stone (Set)', price:650, desc:'Popular scaping rock with interesting texture.', img:'dragonstone.jpg' },
+  { id: 'gravel_black', category:'Hardscape', name:'Black Gravel (5kg)', price:280, desc:'Clean substrate for contrast.', img:'gravelblack.jpg' },
+
+  // Decor & Ornaments
+  { id: 'ship', category:'Decor', name:'Mini Shipwreck', price:240, desc:'Classic ship ornament. Hollow inside.', img:'ship.jpg' },
+  { id: 'castle', category:'Decor', name:'Small Castle', price:320, desc:'Cute castle for hiding spaces.', img:'castle.jpg' },
+  { id: 'treasure', category:'Decor', name:'Treasure Chest', price:190, desc:'Small chest — fun decoration.', img:'treasure.jpg' },
+
+  // Lights & Effects
+  { id: 'led_strip', category:'Lighting', name:'RGB LED Strip (30cm)', price:450, desc:'Adds colour & mood lighting.', img:'ledstrip.jpg' },
+  { id: 'bubbler', category:'Lighting', name:'Bubbler Stone (With LED)', price:390, desc:'Air bubble light for effect.', img:'bubbler.jpg' },
+
+  // Add-ons / Accessories
+  { id: 'air_pump', category:'Add-ons', name:'Air Pump (Small)', price:520, desc:'Quiet pump for small tanks.', img:'airpump.jpg' },
+  { id: 'filter_small', category:'Add-ons', name:'Internal Filter (Small Tanks)', price:760, desc:'Basic filtration for up to 80L.', img:'filtersmall.jpg' },
+];
+
+/* -------------------------
+   App state
+--------------------------*/
+let state = {
+  products: PRODUCTS.slice(),
+  category: 'All',
+  cart: JSON.parse(localStorage.getItem('aquashop_cart') || '{}') // {id:qty}
+};
+
+/* -------------------------
+   Helpers
+--------------------------*/
+function formatINR(n){ return '₹' + Number(n).toLocaleString('en-IN'); }
+function saveCart(){ localStorage.setItem('aquashop_cart', JSON.stringify(state.cart)); updateCartUI(); }
+
+/* -------------------------
+   Category rendering
+--------------------------*/
+function uniqueCategories(){
+  const cats = new Set(PRODUCTS.map(p => p.category));
+  return ['All', ...[...cats].sort()];
+}
+function renderCategories(){
+  const el = document.getElementById('categories'); el.innerHTML = '';
+  uniqueCategories().forEach(cat => {
+    const div = document.createElement('div');
+    div.className = 'cat' + (state.category===cat ? ' active':'');
+    div.textContent = cat;
+    div.onclick = () => { state.category = cat; document.getElementById('search').value=''; renderCategories(); renderProducts(); }
+    el.appendChild(div);
+  });
+}
+
+/* -------------------------
+   Products grid
+--------------------------*/
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  const q = (document.getElementById('search').value||'').trim().toLowerCase();
+  const sort = document.getElementById('sort').value;
+
+  let list = PRODUCTS.filter(p => {
+    if(state.category !== 'All' && p.category !== state.category) return false;
+    if(q && !(p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+  if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+
+  grid.innerHTML = '';
+  if(list.length===0){
+    grid.innerHTML = '<div style="grid-column:1/-1" class="empty">No items found.</div>';
+    return;
+  }
+
+  list.forEach(p => {
+    const card = document.createElement('div'); card.className='card';
+    const thumb = document.createElement('div'); thumb.className='thumb';
+    const img = document.createElement('img'); img.src = p.img; img.alt = p.name;
+    thumb.appendChild(img);
+
+    const meta = document.createElement('div'); meta.className='meta';
+    meta.innerHTML = `<div class="title">${p.name}</div><div class="price">${formatINR(p.price)}</div>`;
+
+    const desc = document.createElement('div'); desc.className='desc'; desc.textContent = p.desc;
+
+    const actions = document.createElement('div'); actions.className='actions';
+    const add = document.createElement('button'); add.className='btn primary'; add.textContent='Add';
+    add.onclick = ()=>{ addToCart(p.id); };
+    const view = document.createElement('button'); view.className='btn ghost'; view.textContent='Preview';
+    view.onclick = ()=>{ openModalProduct(p); };
+    actions.appendChild(add); actions.appendChild(view);
+
+    card.appendChild(thumb); card.appendChild(meta); card.appendChild(desc); card.appendChild(actions);
+    grid.appendChild(card);
+  });
+}
+
+/* -------------------------
+   Cart logic
+--------------------------*/
+function addToCart(id, qty=1){
+  state.cart[id] = (state.cart[id]||0) + qty;
+  saveCart();
+  flashAdded();
+}
+function removeFromCart(id){
+  delete state.cart[id];
+  saveCart();
+}
+function changeQty(id, delta){
+  const cur = state.cart[id]||0;
+  const next = cur + delta;
+  if(next <= 0) removeFromCart(id);
+  else state.cart[id] = next;
+  saveCart();
+}
+function clearCart(){
+  if(confirm('Clear entire cart?')){ state.cart = {}; saveCart(); }
+}
+
+function cartSummary(){
+  let items = []; let subtotal = 0; let count = 0;
+  for(const id in state.cart){
+    const p = PRODUCTS.find(x=>x.id===id); if(!p) continue;
+    const q = state.cart[id];
+    items.push({ ...p, qty:q, line: p.price*q });
+    subtotal += p.price*q; count += q;
+  }
+  return { items, subtotal, count };
+}
+
+/* -------------------------
+   UI updates
+--------------------------*/
+function updateCartUI(){
+  const listEl = document.getElementById('cartList');
+  const {items, subtotal, count} = cartSummary();
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartItemsCount').textContent = `${count} items`;
+
+  listEl.innerHTML = '';
+  if(items.length===0){
+    document.getElementById('cartEmpty').style.display='block';
+    document.getElementById('cartTotals').style.display='none';
+    return;
+  }
+  document.getElementById('cartEmpty').style.display='none';
+  document.getElementById('cartTotals').style.display='block';
+
+  items.forEach(it => {
+    const c = document.createElement('div'); c.className='cart-item';
+    c.innerHTML = `
+      <img src="${it.img}" alt="${it.name}" />
+      <div style="flex:1">
+        <div class="name">${it.name}</div>
+        <div class="qty">Qty: ${it.qty} • ${formatINR(it.price)} each</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:800">${formatINR(it.line)}</div>
+        <div style="display:flex;gap:6px;margin-top:6px;justify-content:flex-end">
+          <button class="btn ghost" onclick="changeQty('${it.id}', -1)">-</button>
+          <button class="btn ghost" onclick="changeQty('${it.id}', 1)">+</button>
+          <button class="btn ghost" onclick="removeFromCart('${it.id}')">Remove</button>
+        </div>
+      </div>
+    `;
+    listEl.appendChild(c);
+  });
+
+  document.getElementById('subtotal').textContent = formatINR(subtotal);
+}
+
+/* -------------------------
+   Modal & small UI helpers
+--------------------------*/
+function openModalProduct(p){
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  content.innerHTML = `
+    <div style="display:flex;gap:12px">
+      <img src="${p.img}" style="width:120px;height:90px;object-fit:cover;border-radius:8px" />
+      <div>
+        <div style="font-weight:800">${p.name}</div>
+        <div style="color:${'#6b7280'};margin-top:6px">${p.desc}</div>
+        <div style="margin-top:8px;font-weight:800">${formatINR(p.price)}</div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn primary" onclick="addToCart('${p.id}'); closeModal();">Add to cart</button>
+          <button class="btn ghost" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  `;
+  modal.style.display = 'flex';
+}
+function showCart(){
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  const { items, subtotal } = cartSummary();
+  if(items.length===0){
+    content.innerHTML = `<div class="empty">Your cart is empty.</div>`;
+  } else {
+    content.innerHTML = items.map(it => `
+      <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0f4f8">
+        <img src="${it.img}" style="width:86px;height:60px;object-fit:cover;border-radius:8px" />
+        <div style="flex:1">
+          <div style="font-weight:800">${it.name}</div>
+          <div style="color:${'#6b7280'}">Qty: ${it.qty} • ${formatINR(it.price)} each</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800">${formatINR(it.line)}</div>
+        </div>
+      </div>
+    `).join('') + `<div style="margin-top:12px" class="total"><div>Total</div><div>${formatINR(subtotal)}</div></div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn primary" onclick="checkout();">Checkout</button>
+        <button class="btn ghost" onclick="closeModal()">Continue shopping</button>
+      </div>`;
+  }
+  modal.style.display = 'flex';
+}
+function closeModal(){ document.getElementById('modal').style.display='none' }
+
+/* -------------------------
+   Checkout (mock)
+--------------------------*/
+function checkout(){
+  const { items, subtotal, count } = cartSummary();
+  if(items.length===0){ alert('Your cart is empty.'); return; }
+  // mock flow: show confirmation, clear cart
+  const ok = confirm(`Checkout — ${count} items — ${formatINR(subtotal)}\n\nProceed to mock payment?`);
+  if(!ok) return;
+  // simulate success
+  alert('Payment simulated — Order placed. Thank you, chief master.');
+  state.cart = {}; saveCart();
+  closeModal();
+}
+
+/* -------------------------
+   Small UX niceties
+--------------------------*/
+function flashAdded(){
+  // quick visual flash on cart badge
+  const c = document.getElementById('cartCount');
+  c.style.transform = 'scale(1.25)';
+  setTimeout(()=>c.style.transform = 'scale(1)', 220);
+}
+
+/* -------------------------
+   Init
+--------------------------*/
+function init(){
+  renderCategories();
+  renderProducts();
+  updateCartUI();
+  // rebind storage changes
+  window.addEventListener('storage', ()=>{ state.cart = JSON.parse(localStorage.getItem('aquashop_cart')||'{}'); updateCartUI(); });
+}
+init();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝔗𝔴𝔦𝔩𝔦𝔤𝔥𝔱 ℨ𝔬𝔫𝔢 — 𝔒𝔠𝔢𝔞𝔫 𝔇𝔢𝔭𝔱𝔥𝔰</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg-light:#0a1e2c;
+  --bg-dark:#001020;
+  --accent:#1ed6ff;
+  --card:#072733;
+  --muted:#cfeef9;
+  --radius:12px;
+}
+
+/* GENERAL STYLES */
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  background:linear-gradient(to bottom, var(--bg-light), var(--bg-dark));
+  color:var(--muted);
+  overflow-x:hidden;
+}
+
+header{
+  text-align:center;
+  padding:40px 20px 10px;
+}
+
+header h1{
+  font-size:2.5rem;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+header h2{
+  font-size:1.2rem;
+  color:rgba(30,214,255,0.8);
+  margin-bottom:20px;
+}
+
+header p{
+  font-size:1.1rem;
+  color:rgba(200,240,250,0.9);
+  max-width:700px;
+  margin:0 auto 40px auto;
+  line-height:1.5;
+}
+
+/* DEPTH METER */
+.depth-container{
+  position:fixed;
+  left:20px;
+  top:50px;
+  bottom:50px;
+  width:60px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  font-family:monospace;
+  font-size:0.9rem;
+  color:var(--muted);
+}
+
+.depth-container span{
+  transition: color 0.3s ease;
+}
+
+/* MAIN SECTION */
+main{
+  margin-left:100px;
+  padding:20px 40px;
+}
+
+/* CARD SECTIONS */
+.card-section{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  margin-bottom:60px;
+}
+
+.phenomena{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  margin-bottom:80px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.5);
+  transition:transform 0.4s ease, opacity 0.6s ease, box-shadow 0.4s ease;
+  opacity:0;
+  position:relative;
+}
+
+.card.show{
+  opacity:1;
+}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.05);
+  box-shadow:0 0 20px 4px rgba(30,214,255,0.7);
+}
+
+/* CARD ICONS */
+.card h3{
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.card h3 i{
+  font-size:1.8rem;
+}
+
+/* CARD TEXT */
+.card p{
+  color:rgba(200,240,250,0.9);
+  line-height:1.5;
+  font-size:0.95rem;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px 20px;
+  color:rgba(200,240,250,0.8);
+}
+
+/* SCROLL GLOW EFFECT FOR DEPTH */
+.glow{
+  color:var(--accent);
+  text-shadow:0 0 6px var(--accent),0 0 12px var(--accent);
+}
+
+/* SUBTLE PAGE GRADIENT */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:linear-gradient(to bottom,rgba(0,16,32,0),rgba(0,16,32,0.6));
+  pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Twilight Zone</h1>
+  <h2>The ocean’s mysterious middle layer, where light fades, pressure rises, and life adapts in extraordinary ways.</h2>
+  <p>This layer ranges from 200m to 1000m deep. It's a twilight world of bioluminescent wonders, vertical migrations, and unexplored mysteries that challenge our understanding of marine life.</p>
+</header>
+
+<div class="depth-container" id="depthBar"></div>
+
+<main>
+  <!-- CARD ROW 1 -->
+  <section class="card-section">
+    <div class="card" style="--icon-color:#ff4c4c;"><h3><i class="fas fa-lightbulb" style="color:#ff4c4c"></i> Light</h3><p>Only 1% of sunlight penetrates this layer. Colors fade with depth — red disappears first, leaving a bluish twilight.</p></div>
+    <div class="card" style="--icon-color:#4cff4c;"><h3><i class="fas fa-tachometer-alt" style="color:#4cff4c"></i> Pressure</h3><p>Pressure increases rapidly with depth, requiring unique body structures and adaptations for survival.</p></div>
+    <div class="card" style="--icon-color:#4c4cff;"><h3><i class="fas fa-thermometer-half" style="color:#4c4cff"></i> Temperature</h3><p>Water is cool, ranging from 5–12°C, colder than surface layers but warmer than the deep abyssal zones.</p></div>
+    <div class="card" style="--icon-color:#ffb84c;"><h3><i class="fas fa-wind" style="color:#ffb84c"></i> Currents</h3><p>Water currents are slower than surface layers. Some animals perform nightly vertical migrations for feeding.</p></div>
+  </section>
+
+  <!-- CARD ROW 2 -->
+  <section class="phenomena">
+    <div class="card" style="--icon-color:#ff4cff;"><h3><i class="fas fa-star" style="color:#ff4cff"></i> Bioluminescence</h3><p>Many organisms produce their own light to communicate, lure prey, or avoid predators. It's one of the most magical sights in the ocean.</p></div>
+    <div class="card" style="--icon-color:#4cffb8;"><h3><i class="fas fa-arrow-up" style="color:#4cffb8"></i> Vertical Migration</h3><p>Animals ascend at night to feed in richer waters, creating one of the largest animal movements on Earth, a nightly spectacle of life.</p></div>
+    <div class="card" style="--icon-color:#ffc34c;"><h3><i class="fas fa-ears" style="color:#ffc34c"></i> Sensory Adaptations</h3><p>In low light, species rely on vibrations, lateral lines, or enhanced sensory organs instead of vision. Their senses are perfectly tuned to the twilight world.</p></div>
+    <div class="card" style="--icon-color:#4cffff;"><h3><i class="fas fa-question" style="color:#4cffff"></i> Unexplored Mysteries</h3><p>The majority of this layer remains unexplored. Scientists are only beginning to uncover its secrets with ROVs, deep-sea cameras, and submersibles.</p></div>
+  </section>
+
+  <!-- EXTRA LONG CONTENT TO MAKE PAGE SCROLLABLE -->
+  <section>
+    <h2 style="color:#1ed6ff; text-align:center; margin-bottom:20px;">More Wonders of the Twilight Zone</h2>
+    <p>The twilight zone is a transition between the Sunlit Epipelagic zone above and the pitch-dark Abyssal zone below. It is a place where oceanographers are still discovering entirely new species, strange glowing organisms, and unique ecosystems. The interplay between light, pressure, temperature, and chemical composition shapes life in ways that are still largely mysterious.</p>
+    <p>Every dive into this layer reveals something extraordinary. From mysterious jellyfish pulsating in the dim light to fish with see-through heads, the Twilight Zone proves that the ocean still holds wonders beyond imagination.</p>
+    <p>Exploration technologies such as ROVs (Remotely Operated Vehicles) and autonomous submersibles allow scientists to map these depths, photograph unique creatures, and study bioluminescent communication.</p>
+    <p>The Twilight Zone remains a frontier for discovery, a reminder of how little we truly know about the oceans that cover over 70% of our planet.</p>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Ocean Science — Twilight Zone Exploration
+</footer>
+
+<script>
+  // Generate depth numbers
+  const depthBar = document.getElementById('depthBar');
+  const minDepth = 200;
+  const maxDepth = 1000;
+  const step = 50;
+  for(let d = minDepth; d <= maxDepth; d += step){
+    const span = document.createElement('span');
+    span.textContent = d + ' m';
+    depthBar.appendChild(span);
+  }
+
+  const depthSpans = Array.from(depthBar.children);
+
+  // Update glow and animate cards on scroll
+  window.addEventListener('scroll',()=>{
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const scrollRatio = scrollTop / docHeight;
+    const depthIndex = Math.floor(scrollRatio * depthSpans.length);
+
+    // Depth meter glow
+    depthSpans.forEach((span,i)=>{
+      if(i <= depthIndex) span.classList.add('glow');
+      else span.classList.remove('glow');
+    });
+
+    // Fade in cards
+    const cards = document.querySelectorAll('.card');
+    const windowBottom = scrollTop + window.innerHeight;
+    cards.forEach(card=>{
+      const cardTop = card.offsetTop + card.offsetHeight/4;
+      if(windowBottom > cardTop){
+        card.classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

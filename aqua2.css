@@ -1,0 +1,253 @@
+/* ---------------- General Reset ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif; /* futuristic font */
+  background: #000814; /* deep dark ocean */
+  color: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ---------------- Hero Section ---------------- */
+#hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(to bottom, #001d3d, #000814);
+  position: relative;
+  overflow: hidden; /* ensure video stays within hero */
+}
+
+#hero h1 {
+  font-size: 4rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #00b4d8; /* subtle aqua glow */
+  animation: fadeIn 2s ease-in-out;
+}
+
+#hero p {
+  margin: 20px 0;
+  font-size: 1.3rem;
+  color: #e0e0e0;
+  max-width: 700px;
+  animation: fadeIn 3s ease-in-out;
+}
+
+#hero button {
+  margin: 10px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  background: transparent;
+  border: 2px solid #00b4d8;
+  color: #00b4d8;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#hero button:hover {
+  background: #00b4d8;
+  color: #000814;
+}
+
+/* ---------------- Background Video for Hero ---------------- */
+
+#hero video#bgVideo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* ---------------- Ocean Layers ---------------- */
+#ocean-layers {
+  padding: 60px 20px;
+  background: linear-gradient(to bottom, #001d3d, #000814);
+}
+
+#ocean-layers h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  color: #48cae4;
+}
+
+.layer {
+  background: rgba(0, 36, 70, 0.6);
+  margin: 15px auto;
+  padding: 20px;
+  max-width: 800px;
+  border-left: 5px solid #00b4d8;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.layer:hover {
+  transform: translateX(10px);
+  background: rgba(0, 36, 70, 0.9);
+}
+
+/* ---------------- Facts ---------------- */
+#facts {
+  padding: 60px 20px;
+  background: linear-gradient(to bottom, #000814, #001d3d);
+}
+
+#facts h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  color: #90e0ef;
+}
+
+.fact {
+  background: rgba(10, 25, 47, 0.7);
+  margin: 15px auto;
+  padding: 15px;
+  max-width: 700px;
+  border: 1px solid #0077b6;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.fact:hover {
+  transform: scale(1.05);
+}
+
+/* ---------------- Stats ---------------- */
+#stats {
+  padding: 60px 20px;
+  background: linear-gradient(to bottom, #001d3d, #000814);
+  text-align: center;
+}
+
+#stats h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #48cae4;
+}
+
+.stat {
+  font-size: 1.5rem;
+  margin: 10px 0;
+  color: #caf0f8;
+}
+
+/* ---------------- Timeline ---------------- */
+#timeline {
+  padding: 60px 20px;
+  background: linear-gradient(to bottom, #000814, #001d3d);
+  text-align: center;
+}
+
+#timeline h2 {
+  font-size: 2.5rem;
+  color: #90e0ef;
+  margin-bottom: 20px;
+}
+
+/* ---------------- Zones ---------------- */
+#zones {
+  padding: 60px 20px;
+  background: linear-gradient(to bottom, #001d3d, #000814);
+}
+
+#zones h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  color: #48cae4;
+}
+
+#zones ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#zones li {
+  background: rgba(10, 25, 47, 0.7);
+  margin: 10px;
+  padding: 15px 25px;
+  border-radius: 8px;
+  border: 1px solid #00b4d8;
+  transition: transform 0.3s;
+}
+
+#zones li:hover {
+  transform: translateY(-5px);
+}
+
+/* ---------------- Feedback ---------------- */
+#feedback {
+  padding: 60px 20px;
+  background: linear-gradient(to bottom, #000814, #001d3d);
+  text-align: center;
+}
+
+#feedback h2 {
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  color: #48cae4;
+}
+
+#feedback form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+#feedback input,
+#feedback textarea {
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+#feedback button {
+  padding: 12px;
+  background: #00b4d8;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #000814;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+#feedback button:hover {
+  background: #48cae4;
+}
+
+/* ---------------- Footer ---------------- */
+footer {
+  background: #000814;
+  color: #90e0ef;
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #0077b6;
+}
+
+/* ---------------- Animations ---------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

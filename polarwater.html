@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>𝔓𝔬𝔩𝔞𝔯 𝔚𝔞𝔱𝔢𝔯 𝔄𝔫𝔦𝔪𝔞𝔩𝔰 — 𝔈𝔫𝔠𝔶𝔠𝔩𝔬𝔭𝔢𝔡𝔦𝔞</title>
+  <style>
+    :root{
+      --bg1:#001f2f; --bg2:#00334d; --accent:#69d6f6; --card:#0b3b4d; --muted:#cfeef9; --glass: rgba(255,255,255,0.03); --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--muted);-webkit-font-smoothing:antialiased}
+
+    header{padding:28px 18px 8px;text-align:center}
+    h1{margin:0;font-size:2.1rem;color:var(--accent)}
+    p.lead{margin:8px 0 0;color:rgba(200,240,250,0.9)}
+
+    .toolbar{display:flex;gap:12px;justify-content:center;align-items:center;padding:18px;width:100%}
+    .search{display:flex;gap:8px;width:min(980px,92%);background:var(--glass);padding:10px 12px;border-radius:999px;align-items:center;border:1px solid rgba(105,214,246,0.12)}
+    .search input{border:0;outline:none;background:transparent;flex:1;font-size:1rem;padding:8px 6px;color:var(--muted)}
+    .search .count{font-size:0.9rem;color:var(--muted);padding:6px 10px;background:rgba(255,255,255,0.02);border-radius:999px}
+    .clear-btn{border:0;background:transparent;cursor:pointer;padding:6px;color:var(--accent);font-weight:600}
+
+    .grid{padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;max-width:1200px;margin:12px auto 48px}
+
+    .card{perspective:1100px}
+    .card-inner{position:relative;width:100%;height:320px;transition: transform 0.7s cubic-bezier(.2,.9,.3,1);transform-style:preserve-3d;border-radius:var(--radius)}
+    .card:hover .card-inner{transform:rotateY(180deg)}
+
+    .card-face{position:absolute;inset:0;border-radius:var(--radius);backface-visibility:hidden;box-shadow:0 10px 24px rgba(0,0,0,0.5);overflow:hidden;display:flex;flex-direction:column}
+    .card-front{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.12));border:1px solid rgba(255,255,255,0.02)}
+    .card-front .media{height:68%;background:#021f27;display:block}
+    .card-front img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(0.95) brightness(0.9)}
+    .card-front .title{padding:12px 14px;font-weight:700;font-size:1.05rem;color:var(--accent)}
+    .card-front .subtitle{padding:0 14px 12px;font-size:0.9rem;color:rgba(200,240,250,0.9)}
+
+    .card-back{transform:rotateY(180deg);background:linear-gradient(180deg,#012a35,#014058);padding:14px;color:var(--muted)}
+    .card-back .content{overflow:auto}
+    .card-back h3{margin:0 0 8px;color:var(--accent)}
+    .card-back p{margin:0 0 10px;font-size:0.95rem;line-height:1.35;color:rgba(200,240,250,0.95)}
+    .card-back .meta{font-size:0.82rem;color:rgba(200,240,250,0.8)}
+
+    footer{max-width:1100px;margin:0 auto 40px;padding:18px}
+    .facts{background:linear-gradient(180deg,#012f3f,#014e63);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .facts h2{margin:0 0 12px;color:var(--accent)}
+    .facts ul{margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .facts li{list-style:none;background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;opacity:0;transform:translateY(20px);animation:fadePop 0.6s forwards;animation-delay:calc(var(--i) * 0.15s)}
+
+    @keyframes fadePop{
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    @media (max-width:960px){.facts ul{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.card-front .title{font-size:1rem}.card-inner{height:300px}; .facts ul{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Polar Water Animals</h1>
+    <p class="lead">25 remarkable polar water species — flip cards, searchable, and built-in fun facts about life in icy waters.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <input id="search" placeholder="Search polar animals (name, trait)" aria-label="Search animals">
+      <div class="count" id="count">25</div>
+      <button class="clear-btn" id="clear">Clear</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="grid" id="animalGrid" aria-live="polite">
+      <!-- 25 polar animals cards -->
+      <script>
+        const animals = [
+          {name:'Emperor Penguin',subtitle:'Largest penguin species',img:'https://upload.wikimedia.org/wikipedia/commons/0/08/South_Shetland-2016-Deception_Island%E2%80%93Chinstrap_penguin_%28Pygoscelis_antarctica%29_04.jpg',desc:'Endure extreme cold, huddle to survive, dive deep for fish, krill, squid.',meta:'Habitat: Antarctica | Diet: Fish, krill',tags:'bird,flightless,cold'},
+          {name:'Adelie Penguin',subtitle:'Small Antarctic penguin',img:'https://upload.wikimedia.org/wikipedia/commons/e/e3/Hope_Bay-2016-Trinity_Peninsula%E2%80%93Ad%C3%A9lie_penguin_%28Pygoscelis_adeliae%29_04.jpg',desc:'Active swimmers, feed on krill, lay eggs on rocky beaches.',meta:'Habitat: Antarctica | Diet: Krill, fish',tags:'bird,flightless,cold'},
+          {name:'Chinstrap Penguin',subtitle:'Distinct black line under chin',img:'https://upload.wikimedia.org/wikipedia/commons/6/69/Manchot_01.jpg',desc:'Form large colonies, eat krill and small fish, skilled divers.',meta:'Habitat: Antarctica | Diet: Krill, fish',tags:'bird,flightless,cold'},
+          {name:'Snow Petrel',subtitle:'Pure white seabird',img:'https://upload.wikimedia.org/wikipedia/commons/d/d1/P%C3%A9trel_des_neiges_-_Snow_Petrel.jpg',desc:'Nest on cliffs, feed on fish and krill, iconic Antarctic species.',meta:'Habitat: Antarctica | Diet: Fish, krill',tags:'bird,flying,cold'},
+          {name:'Arctic Cod',subtitle:'Cold-water fish',img:'https://imgs.search.brave.com/d885wnXsc56MB-nTGKFWTQ8EzpdOWa1a5_xUfuZydnU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLmRh/aWx5bWFpbC5jby51/ay9pL3BpeC8yMDE0/LzA5LzIwLzE0MTEx/NjkyMDkyNzlfSW1h/Z2VfZ2FsbGVyeUlt/YWdlX0F0bGFudGlj/X2NvZF9CWTExNU0u/SlBH',desc:'Have antifreeze proteins in blood, survive under ice.',meta:'Habitat: Arctic Ocean | Diet: Zooplankton',tags:'fish,cold,icy'},
+          {name:'Polar Cod',subtitle:'Small Arctic fish',img:'https://scx1.b-cdn.net/csz/news/800a/2017/howclimatech.jpg',desc:'Key food for seals and seabirds, survive in icy waters.',meta:'Habitat: Arctic Ocean | Diet: Zooplankton',tags:'fish,cold,icy'},
+          {name:'Narwhal',subtitle:'The unicorn of the sea',img:'https://as1.ftcdn.net/v2/jpg/14/28/73/24/1000_F_1428732418_9pUcrFOoLOxVCPDmBlflLBOJgfYl1CYp.jpg',desc:'Long tusks, dive deep, communicate via clicks and whistles.',meta:'Habitat: Arctic Ocean | Diet: Fish, squid',tags:'mammal,whale,icy'},
+          {name:'Beluga Whale',subtitle:'White whale',img:'https://as1.ftcdn.net/jpg/15/89/85/50/1000_F_1589855009_HUPUBprokbkozI0XtewggpGrzbfVSH6t.jpg',desc:'Social mammals, vocal, migrate seasonally, feed on fish.',meta:'Habitat: Arctic Ocean | Diet: Fish, crustaceans',tags:'mammal,whale,cold'},
+          
+          
+        ];
+
+        const grid = document.getElementById('animalGrid');
+        animals.forEach(a=>{
+          const card = document.createElement('div');
+          card.className='card';
+          card.dataset.name=a.name;
+          card.dataset.tags=a.tags;
+          card.innerHTML=`
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <div class="media"><img src="${a.img}" alt="${a.name}"></div>
+                <div class="title">${a.name}</div>
+                <div class="subtitle">${a.subtitle}</div>
+              </div>
+              <div class="card-face card-back">
+                <div class="content">
+                  <h3>${a.name}</h3>
+                  <p>${a.desc}</p>
+                  <div class="meta">${a.meta}</div>
+                </div>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      </script>
+  </section>
+  </main>
+
+  <footer>
+    <div class="facts" id="facts">
+      <h2>Fun Facts About Polar Waters</h2>
+      <ul>
+        <li>Polar oceans are home to unique species adapted to freezing temperatures.</li>
+        <li>Sea ice affects the distribution and breeding of many polar animals.</li>
+        <li>Many species exhibit antifreeze proteins to survive subzero waters.</li>
+        <li>Polar bears rely on sea ice to hunt seals — a keystone predator.</li>
+        <li>Penguins live only in the Southern Hemisphere and thrive in icy climates.</li>
+        <li>Whales, including belugas and narwhals, migrate seasonally in polar waters.</li>
+        <li>Krill form the foundation of the polar food chain, supporting fish, birds, and mammals.</li>
+        <li>Some fish can survive under ice for months in almost no light.</li>
+        <li>Icebergs provide temporary shelter and hunting grounds for various species.</li>
+        <li>Polar oceans are highly sensitive to climate change, affecting all ecosystems.</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const countEl = document.getElementById('count');
+    const clearBtn = document.getElementById('clear');
+
+    function normalize(str){return (str||'').toString().toLowerCase().trim();}
+    function updateCount(n){countEl.textContent = n}
+    function filterCards(query){
+      const q = normalize(query);
+      let visible=0;
+      cards.forEach(card=>{
+        const hay = [card.dataset.name, card.dataset.tags, card.querySelector('.subtitle')?.textContent || '', card.querySelector('.card-back')?.textContent || ''].join(' ').toLowerCase();
+        if(!q || hay.includes(q)){
+          card.style.display='block'; visible++;
+        } else {card.style.display='none'}
+      });
+      updateCount(visible);
+    }
+
+    searchInput.addEventListener('input', (e)=>filterCards(e.target.value));
+    clearBtn.addEventListener('click', ()=>{searchInput.value=''; filterCards(''); searchInput.focus();});
+    filterCards('');
+
+    document.querySelectorAll('.card').forEach(card=>{
+      card.setAttribute('tabindex','0');
+      card.addEventListener('keypress', (ev)=>{
+        if(ev.key === 'Enter' || ev.key === ' '){
+          const inner = card.querySelector('.card-inner');
+          if(inner.style.transform) inner.style.transform = '';
+          else inner.style.transform = 'rotateY(180deg)';
+          ev.preventDefault();
+        }
+      });
+    });
+
+    const factItems = document.querySelectorAll('.facts li');
+    factItems.forEach((li,i)=>li.style.setProperty('--i',i));
+  </script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Indian Fish Recipes — Aquatic Kitchen</title>
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--accent:#ff6b35;--muted:#98a0b3;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#081127 0%, #051021 60%);color:#e6eef8}
+    header{padding:18px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),#ffd39f);border-radius:10px;display:grid;place-items:center;font-weight:700;color:#081127}
+    h1{margin:0;font-size:20px}
+    .sub{color:var(--muted);font-size:13px}
+
+    .controls{display:flex;gap:12px;align-items:center}
+    input[type=search]{padding:10px 12px;border-radius:10px;border:0;background:var(--glass);color:inherit;min-width:220px}
+    select{padding:10px;border-radius:10px;border:0;background:var(--glass);color:inherit}
+    button{background:var(--accent);border:0;padding:10px 12px;border-radius:10px;color:#081127;font-weight:600;cursor:pointer}
+
+    main{padding:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;box-shadow:0 4px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .thumb{height:140px;border-radius:8px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;font-size:40px}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .tags{font-size:12px;color:var(--muted)}
+    .desc{color:var(--muted);font-size:13px;margin-top:8px}
+
+    .footer{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;padding:24px;overflow:auto}
+    .modal.show{display:flex}
+    .pane{width:100%;max-width:960px;background:linear-gradient(180deg,#071225, #06121a);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.04)}
+    .row{display:flex;gap:18px}
+    .left{flex:1}
+    .right{width:340px}
+    .servings{display:flex;gap:8px;align-items:center}
+    .ingredient-list{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;max-height:340px;overflow:auto}
+    .step{padding:10px;border-radius:10px;margin-bottom:10px;background:rgba(0,0,0,0.18)}
+    .step h4{margin:0 0 6px 0}
+    .controls-inline{display:flex;gap:8px;align-items:center}
+    .muted{color:var(--muted)}
+    .fav{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:var(--accent);cursor:pointer}
+    .small{font-size:13px}
+
+    /* Responsive stacks */
+    @media (max-width:880px){.row{flex-direction:column}.right{width:100%}}
+
+    /* tiny helpers */
+    .pill{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:12px}
+    .search-empty{padding:30px;text-align:center;color:var(--muted)}
+
+    /* print-friendly */
+    @media print{body{background:white;color:black}header, .controls, .fav, button{display:none} .pane{box-shadow:none;border:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">🐟</div>
+      <div>
+        <h1>Aquatic Kitchen — Indian Fish Recipes</h1>
+        <div class="sub">6 tasty, interactive recipes — scale servings, tick ingredients, start timers</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search recipes or ingredients...">
+      <select id="regionFilter">
+        <option value="">All regions</option>
+        <option value="Bengal">Bengal</option>
+        <option value="Goa">Goa</option>
+        <option value="Kerala">Kerala</option>
+        <option value="Bombay">Bombay</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Chettinad">Chettinad</option>
+        <option value="Malvan">Malvan</option>
+      </select>
+      <button id="clearFilters">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid" id="cards"></section>
+    <div id="empty" class="search-empty" style="display:none">No recipes match your search. Try clearing filters.</div>
+  </main>
+
+  <div class="footer">Made with ❤ — Save favorites locally. Want more dishes? Ask me to add them.</div>
+
+  <!-- Modal recipe pane -->
+  <div class="modal" id="modal">
+    <div class="pane" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h2 id="modal-title">Recipe</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="fav" id="favBtn">☆ Save</button>
+          <button class="fav" id="printBtn">🖨 Print</button>
+          <button class="fav" id="closeModal">✕</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="left">
+          <div class="thumb" id="modal-thumb">🐟</div>
+          <p id="modal-desc" class="muted small" style="margin-top:10px"></p>
+
+          <h3 style="margin-top:12px">Steps</h3>
+          <div id="steps"></div>
+        </div>
+
+        <aside class="right">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div class="pill" id="modal-region">Region</div>
+            <div class="servings">
+              <label class="muted small">Servings</label>
+              <button id="decServ">−</button>
+              <div id="servCount" style="min-width:28px;text-align:center">2</div>
+              <button id="incServ">+</button>
+            </div>
+          </div>
+
+          <h4>Ingredients</h4>
+          <div class="ingredient-list" id="ingredients"></div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;flex-direction:column">
+            <button id="makeList">🛒 Generate Shopping List</button>
+            <button id="toggleChecklist">Toggle checklist</button>
+            <button id="exportCSV">Export ingredients (CSV)</button>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Data: 7 Indian fish dishes with base servings and ingredient amounts per serving (simple numbers)
+    const RECIPES = [
+      {
+        id: 'm_jhol', title: 'Bengali Macher Jhol (Light Fish Curry)', region: 'Bengal', emoji:'🐠',
+        desc: 'A light, spiced broth-style curry with potatoes and tomatoes.',
+        servings:2,
+        ingredients:[
+          {name:'Rohu/Any firm fish',qty:200,unit:'g'},
+          {name:'Potato',qty:100,unit:'g'},
+          {name:'Tomato',qty:50,unit:'g'},
+          {name:'Turmeric powder',qty:0.5,unit:'tsp'},
+          {name:'Mustard oil',qty:1,unit:'tbsp'},
+          {name:'Salt',qty:1,unit:'tsp'},
+        ],
+        steps:[
+          {text:'Clean and cut fish into pieces, sprinkle turmeric and salt. Shallow fry lightly if desired.',duration:0},
+          {text:'Temporarily remove fish. Sauté potatoes and tomatoes with spices.',duration:0},
+          {text:'Add water as required, simmer and add fish; cook gently for 6-8 minutes.',duration:480}
+        ]
+      },
+      {
+        id:'goan_curry', title:'Goan Fish Curry (Coconut & Kokum)', region:'Goa', emoji:'🦈', desc:'Tangy kokum, coconut paste and kokum make this coastal favourite.',
+        servings:2,
+        ingredients:[
+          {name:'Fish (kingfish/any)',qty:250,unit:'g'},
+          {name:'Coconut (grated)',qty:60,unit:'g'},
+          {name:'Kokum',qty:3,unit:'pcs'},
+          {name:'Tamarind',qty:1,unit:'tsp'},
+          {name:'Red chillies',qty:3,unit:'pcs'},
+          {name:'Oil',qty:2,unit:'tbsp'},
+        ],
+        steps:[
+          {text:'Make a coconut and spice paste; grind smooth.',duration:0},
+          {text:'Sauté paste lightly, add water and kokum, simmer.',duration:0},
+          {text:'Add fish pieces and cook gently 8-10 minutes.',duration:600}
+        ]
+      },
+      {
+        id:'kerala_moilee', title:'Kerala Fish Moilee', region:'Kerala', emoji:'🐬', desc:'Creamy coconut milk-based curry, lightly spiced and fragrant with curry leaves.',
+        servings:2, ingredients:[
+          {name:'Fish (seabass/pomfret)',qty:240,unit:'g'},
+          {name:'Coconut milk',qty:150,unit:'ml'},
+          {name:'Green chillies',qty:2,unit:'pcs'},
+          {name:'Curry leaves',qty:6,unit:'leaves'},
+          {name:'Ginger garlic paste',qty:1,unit:'tsp'},
+        ],
+        steps:[
+          {text:'Sear fish lightly and set aside.',duration:0},
+          {text:'Sauté spices, add coconut milk and simmer.',duration:0},
+          {text:'Put fish in the sauce and warm through for 5-7 minutes; do not boil hard.',duration:420}
+        ]
+      },
+      {
+        id:'bombay_masala', title:'Bombay-Style Masala Fish', region:'Bombay', emoji:'🐟', desc:'Spicy tomato-onion masala with crisped fish — a Mumbai favourite.',
+        servings:2,
+        ingredients:[
+          {name:'Fish fillets',qty:220,unit:'g'},
+          {name:'Onion',qty:80,unit:'g'},
+          {name:'Tomato',qty:80,unit:'g'},
+          {name:'Garam masala',qty:0.5,unit:'tsp'},
+          {name:'Oil',qty:2,unit:'tbsp'},
+        ],
+        steps:[
+          {text:'Marinate fish with salt and turmeric; shallow fry.',duration:0},
+          {text:'Make onion-tomato masala, add spices and slurp-worthy water.',duration:0},
+          {text:'Add fish to masala and simmer 5 minutes.',duration:300}
+        ]
+      },
+      {
+        id:'hyderabadi_fish', title:'Hyderabadi Fish Biryani (Quick-ish)', region:'Hyderabad', emoji:'🐡', desc:'A simplified fish biryani with layered rice and fish marinated in spices.',
+        servings:2,
+        ingredients:[
+          {name:'Fish (chunks)',qty:220,unit:'g'},
+          {name:'Basmati rice',qty:160,unit:'g'},
+          {name:'Yoghurt',qty:60,unit:'g'},
+          {name:'Biryani masala',qty:1,unit:'tbsp'},
+          {name:'Fried onions',qty:20,unit:'g'},
+        ],
+        steps:[
+          {text:'Marinate fish with yoghurt and biryani masala for 15 minutes.',duration:900},
+          {text:'Partially cook rice and layer with fish; dum for 12-15 minutes.',duration:900}
+        ]
+      },
+      {
+        id:'chettinad_fry', title:'Chettinad Fish Fry', region:'Chettinad', emoji:'🦐', desc:'Hot and spiced dry fry — perfect with rice or dosas.',
+        servings:2, ingredients:[
+          {name:'Fish steaks',qty:260,unit:'g'},
+          {name:'Chettinad masala',qty:1,unit:'tbsp'},
+          {name:'Curry leaves',qty:8,unit:'leaves'},
+          {name:'Oil',qty:3,unit:'tbsp'},
+        ],
+        steps:[
+          {text:'Coat fish with spice paste and shallow-fry until crisp.',duration:0},
+          {text:'Toss with curry leaves and serve hot.',duration:0}
+        ]
+      },
+      {
+        id:'malvani_curry', title:'Malvani Fish Curry', region:'Malvan', emoji:'🐳', desc:'Coconut & Malvani masala gives a bright coastal flavour.',
+        servings:2, ingredients:[
+          {name:'Fish pieces',qty:250,unit:'g'},
+          {name:'Malvani masala',qty:1,unit:'tbsp'},
+          {name:'Coconut (grated)',qty:50,unit:'g'},
+          {name:'Tamarind',qty:1,unit:'tsp'},
+        ],
+        steps:[
+          {text:'Grind masala with coconut, sauté and add water.',duration:0},
+          {text:'Add fish and simmer until cooked.',duration:420}
+        ]
+      }
+    ];
+
+    // --- App State ---
+    let filtered = RECIPES.slice();
+    const cards = document.getElementById('cards');
+    const search = document.getElementById('search');
+    const regionFilter = document.getElementById('regionFilter');
+    const empty = document.getElementById('empty');
+
+    function renderCards(list){
+      cards.innerHTML='';
+      if(list.length===0){empty.style.display='block';return} else empty.style.display='none';
+      list.forEach(r=>{
+        const el = document.createElement('article'); el.className='card';
+        el.innerHTML = `
+          <div class="thumb">${r.emoji}</div>
+          <div style="margin-top:10px"><strong>${r.title}</strong></div>
+          <div class="meta"><div class="tags">${r.region}</div><div class="pill small">${r.servings} srv</div></div>
+          <p class="desc">${r.desc}</p>
+          <div style="display:flex;gap:8px;justify-content:space-between;margin-top:8px">
+            <button class="openBtn small" data-id="${r.id}">Open</button>
+            <button class="favBtn small" data-id="${r.id}">${isFav(r.id)?'★':'☆'} Favorite</button>
+          </div>
+        `;
+        cards.appendChild(el);
+      })
+      // attach events
+      document.querySelectorAll('.openBtn').forEach(b=>b.addEventListener('click',e=>openRecipe(e.target.dataset.id)));
+      document.querySelectorAll('.favBtn').forEach(b=>b.addEventListener('click',e=>{toggleFav(e.target.dataset.id); renderCards(filtered);}));
+    }
+
+    // filtering
+    function applyFilters(){
+      const q = search.value.trim().toLowerCase();
+      const region = regionFilter.value;
+      filtered = RECIPES.filter(r=>{
+        if(region && r.region!==region) return false;
+        if(!q) return true;
+        if(r.title.toLowerCase().includes(q)) return true;
+        if(r.desc.toLowerCase().includes(q)) return true;
+        if(r.ingredients.some(i=>i.name.toLowerCase().includes(q))) return true;
+        return false;
+      });
+      renderCards(filtered);
+    }
+
+    search.addEventListener('input',applyFilters);
+    regionFilter.addEventListener('change',applyFilters);
+    document.getElementById('clearFilters').addEventListener('click',()=>{search.value='';regionFilter.value='';applyFilters();});
+
+    // Modal logic
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalThumb = document.getElementById('modal-thumb');
+    const modalRegion = document.getElementById('modal-region');
+    const ingredientsNode = document.getElementById('ingredients');
+    const stepsNode = document.getElementById('steps');
+    const servCount = document.getElementById('servCount');
+    const incServ = document.getElementById('incServ');
+    const decServ = document.getElementById('decServ');
+    const favBtn = document.getElementById('favBtn');
+    let current = null;
+    let currentServings = 2;
+
+    function openRecipe(id){
+      current = RECIPES.find(x=>x.id===id);
+      currentServings = current.servings;
+      modalTitle.textContent = current.title;
+      modalDesc.textContent = current.desc;
+      modalThumb.textContent = current.emoji;
+      modalRegion.textContent = current.region;
+      servCount.textContent = currentServings;
+      renderIngredients();
+      renderSteps();
+      favBtn.textContent = isFav(current.id)?'★ Saved':'☆ Save';
+      modal.classList.add('show');
+    }
+    document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+
+    incServ.addEventListener('click',()=>{currentServings++;servCount.textContent=currentServings;renderIngredients();});
+    decServ.addEventListener('click',()=>{if(currentServings>1) currentServings--;servCount.textContent=currentServings;renderIngredients();});
+
+    function renderIngredients(){
+      ingredientsNode.innerHTML='';
+      current.ingredients.forEach((ing, idx)=>{
+        const scaled = scaleQty(ing.qty, current.servings, currentServings);
+        const id = ing_${idx};
+        const row = document.createElement('div');
+        row.style.display='flex';row.style.justifyContent='space-between';row.style.alignItems='center';row.style.padding='6px 0';
+        row.innerHTML = <label><input type=checkbox data-name="${ing.name}" class="chk"> <strong>${ing.name}</strong></label><div class="muted">${formatQty(scaled)} ${ing.unit}</div>;
+        ingredientsNode.appendChild(row);
+      })
+    }
+
+    function renderSteps(){
+      stepsNode.innerHTML='';
+      current.steps.forEach((s, idx)=>{
+        const el = document.createElement('div'); el.className='step';
+        const dur = s.duration || 0;
+        el.innerHTML = <h4>Step ${idx+1}</h4><div>${s.text}</div>;
+        if(dur>0){
+          const timer = document.createElement('div');
+          timer.style.marginTop='8px';
+          timer.innerHTML = <div class="controls-inline"><div class="muted small">Duration: ${Math.round(dur/60)} min</div><button data-seconds="${dur}">Start timer</button><span class="time-left muted small" style="margin-left:8px"></span></div>;
+          el.appendChild(timer);
+          timer.querySelector('button').addEventListener('click', (e)=>startTimer(e.target, timer.querySelector('.time-left')));
+        }
+        stepsNode.appendChild(el);
+      })
+    }
+
+    // simple timer
+    function startTimer(btn, display){
+      const seconds = parseInt(btn.dataset.seconds,10);
+      let left = seconds;
+      btn.disabled=true; display.textContent = formatTime(left);
+      const t = setInterval(()=>{
+        left--; display.textContent = formatTime(left);
+        if(left<=0){clearInterval(t);btn.disabled=false;display.textContent='Done!';}
+      },1000);
+    }
+
+    function formatTime(s){
+      if(s<=0) return '0:00';
+      const m = Math.floor(s/60); const sec = s%60; return ${m}:${sec.toString().padStart(2,'0')}
+    }
+
+    function formatQty(q){
+      // friendly formatting
+      if(q>=1000) return (q/1000).toFixed(2)+' kg';
+      if(Number.isInteger(q)) return q;
+      return Number(q.toFixed(2));
+    }
+
+    function scaleQty(q, baseServ, targetServ){
+      return q * (targetServ / baseServ);
+    }
+
+    // favorites (localStorage)
+    function getFavs(){try{return JSON.parse(localStorage.getItem('af_favs')||'[]')}catch(e){return []}}
+    function isFav(id){return getFavs().includes(id)}
+    function toggleFav(id){const favs = getFavs(); if(favs.includes(id)){const i=favs.indexOf(id);favs.splice(i,1);}else favs.push(id); localStorage.setItem('af_favs', JSON.stringify(favs));}
+    favBtn.addEventListener('click', ()=>{toggleFav(current.id); favBtn.textContent = isFav(current.id)?'★ Saved':'☆ Save';});
+
+    function exportCSV(){
+      const lines = ['Ingredient,Quantity,Unit'];
+      current.ingredients.forEach(ing=>{
+        lines.push(${ing.name},${scaleQty(ing.qty,current.servings,currentServings)},${ing.unit});
+      });
+      const blob = new Blob([lines.join('\n')],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download = ${current.id}_ingredients.csv; a.click(); URL.revokeObjectURL(url);
+    }
+    document.getElementById('exportCSV').addEventListener('click', exportCSV);
+
+    function genShoppingList(){
+      const checked = Array.from(ingredientsNode.querySelectorAll('input[type=checkbox]:checked')).map(c=>c.dataset.name);
+      if(checked.length===0) return alert('Tick ingredients you want to add to shopping list.');
+      const lines = checked.map(n=>- ${n});
+      const blob = new Blob([lines.join('\n')],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download = ${current.id}_shopping.txt; a.click(); URL.revokeObjectURL(url);
+    }
+    document.getElementById('makeList').addEventListener('click', genShoppingList);
+
+    // toggle checklist visibility (just toggles checkboxes)
+    document.getElementById('toggleChecklist').addEventListener('click', ()=>{
+      const boxes = ingredientsNode.querySelectorAll('input[type=checkbox]');
+      boxes.forEach(b=>b.checked = !b.checked);
+    });
+
+    document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+
+    // basic favorites persistence for card buttons
+
+    // initial render
+    renderCards(filtered);
+
+    // Accessibility: close modal on click outside
+    modal.addEventListener('click',(e)=>{if(e.target===modal) modal.classList.remove('show')});
+
+  </script>
+</body>
+</html>

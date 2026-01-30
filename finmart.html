@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FINMART</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-image: url('Designer.jpeg'); /* your image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .finmart {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #fff;
+    padding-top: 60px;
+  }
+
+  h1 {
+    font-size: 42px;
+    margin: 0 0 20px 0;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+
+  .tagline {
+    font-size: 18px;
+    margin-bottom: 50px;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+  }
+
+  .icons-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+  }
+
+  .icon-card {
+    width: 80px;
+    height: 80px;
+    perspective: 600px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .icon-card:hover {
+    transform: rotateY(20deg) rotateX(10deg) scale(1.2);
+  }
+
+  .icon-card svg {
+    width: 100%;
+    height: 100%;
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .icon-card:hover svg {
+    filter: drop-shadow(0 0 10px #fff);
+  }
+
+  .icon-label {
+    text-align: center;
+    margin-top: 10px;
+    color: #fff;
+    font-size: 14px;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+<body>
+
+<section class="finmart">
+  <h1>FINMART</h1>
+  <p class="tagline">Decorate it. Cook it. Learn it.</p>
+
+  <div class="icons-container">
+    <!-- Decorate Icon -->
+    <div class="icon-card" onclick="openSection('decorate')">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="10" fill="#00C6FF"/>
+        <polygon points="42,32 54,24 54,40" fill="#0072FF"/>
+      </svg>
+      <div class="icon-label">Decorate</div>
+    </div>
+
+    <!-- Cook Icon -->
+    <div class="icon-card" onclick="openSection('cook')">
+      <svg viewBox="0 0 64 64">
+        <ellipse cx="32" cy="32" rx="20" ry="10" fill="#FF7043"/>
+        <polygon points="52,32 60,24 60,40" fill="#D84315"/>
+      </svg>
+      <div class="icon-label">Cook</div>
+    </div>
+
+    <!-- Learn Icon -->
+    <div class="icon-card" onclick="openSection('learn')">
+      <svg viewBox="0 0 64 64">
+        <rect x="10" y="10" width="44" height="44" fill="#FFB74D"/>
+        <circle cx="32" cy="32" r="5" fill="#FFF"/>
+      </svg>
+      <div class="icon-label">Learn</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function openSection(type) {
+    alert("Opening: " + type + " section");
+  }
+</script>
+
+</body>
+</html>
